@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -146,6 +146,44 @@ const FAQS = [
 
 export default function RestaurantHotelLanding() {
   const [expandedFaq, setExpandedFaq] = useState(null);
+  const mobileVideoRef = useRef(null);
+  const desktopVideoRef = useRef(null);
+
+  // Video Autoplay Kickstart (matches Home.jsx lines 580-616)
+  useEffect(() => {
+    const startPlayback = (video) => {
+      if (!video) return;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+      const promise = video.play();
+      if (promise !== undefined) {
+        promise.catch(() => {});
+      }
+    };
+
+    startPlayback(mobileVideoRef.current);
+    startPlayback(desktopVideoRef.current);
+
+    const kickstartAutoplay = () => {
+      startPlayback(mobileVideoRef.current);
+      startPlayback(desktopVideoRef.current);
+    };
+
+    window.addEventListener('touchstart', kickstartAutoplay, { once: true, passive: true });
+    window.addEventListener('touchend', kickstartAutoplay, { once: true, passive: true });
+    window.addEventListener('click', kickstartAutoplay, { once: true, passive: true });
+    window.addEventListener('scroll', kickstartAutoplay, { once: true, passive: true });
+
+    return () => {
+      window.removeEventListener('touchstart', kickstartAutoplay);
+      window.removeEventListener('touchend', kickstartAutoplay);
+      window.removeEventListener('click', kickstartAutoplay);
+      window.removeEventListener('scroll', kickstartAutoplay);
+    };
+  }, []);
 
   // Form State
   const [formData, setFormData] = useState({
@@ -347,13 +385,52 @@ export default function RestaurantHotelLanding() {
   return (
     <PageWrapper>
       {/* =========================================================================
-          SECTION 1: HERO (Matches Home.jsx typography, button styles & dark hero feel)
+          SECTION 1: HERO (Cinematic video & ambient lighting matching Home.jsx)
           ========================================================================= */}
-      <section className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 bg-[#0F172A] text-white overflow-hidden">
-        {/* Background glow effects matching Home.jsx */}
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#DE1D3A]/20 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#DE1D3A]/10 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
+      <section className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] w-full overflow-hidden bg-[#0A0E17] text-white flex items-center">
+        {/* Cinematic Video & High-Res Posters Background */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
+          {/* Mobile Video (< 768px) */}
+          <video
+            ref={mobileVideoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            poster="/heroinmobile_poster.webp"
+            className="w-full h-full object-cover object-center block md:hidden scale-105"
+          >
+            <source src="/heroinmobile.MP4" type='video/mp4; codecs="hvc1,hevc"' />
+            <source src="/mainvd5mb.mp4" type="video/mp4" />
+          </video>
+
+          {/* Desktop / Tablet Video (>= 768px) */}
+          <video
+            ref={desktopVideoRef}
+            src="/mainvd5mb.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            poster="/mainvd5mb_poster.webp"
+            className="w-full h-full object-cover object-center hidden md:block scale-105"
+          >
+            <source src="/mainvd5mb.mp4" type="video/mp4" />
+          </video>
+
+          {/* Multi-layered dark gradients for crisp text readability */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F19] via-[#0B0F19]/92 sm:via-[#0B0F19]/85 to-[#0B0F19]/65" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0B0F19]/80 via-transparent to-[#0B0F19]" />
+          
+          {/* Brand crimson ambient glow effects */}
+          <div className="absolute -top-32 -left-32 w-[460px] h-[460px] bg-[#DE1D3A]/25 rounded-full blur-[140px]" />
+          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#DE1D3A]/10 rounded-full blur-[160px]" />
+          
+          {/* Subtle industrial precision grid */}
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem]" />
+        </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-left">
           {/* Breadcrumb Navigation */}

@@ -421,33 +421,18 @@ export default function RestaurantHotelLanding() {
           </video>
 
           {/* Multi-layered dark gradients for crisp text readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F19] via-[#0B0F19]/92 sm:via-[#0B0F19]/85 to-[#0B0F19]/65" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0B0F19]/80 via-transparent to-[#0B0F19]" />
+          {/* <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F19] via-[#0B0F19]/92 sm:via-[#0B0F19]/85 to-[#0B0F19]/65" /> */}
+          {/* <div className="absolute inset-0 bg-gradient-to-b from-[#0B0F19]/80 via-transparent to-[#0B0F19]" /> */}
           
           {/* Brand crimson ambient glow effects */}
-          <div className="absolute -top-32 -left-32 w-[460px] h-[460px] bg-[#DE1D3A]/25 rounded-full blur-[140px]" />
-          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#DE1D3A]/10 rounded-full blur-[160px]" />
+          {/* <div className="absolute -top-32 -left-32 w-[460px] h-[460px] bg-[#DE1D3A]/25 rounded-full blur-[140px]" /> */}
+          {/* <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#DE1D3A]/10 rounded-full blur-[160px]" /> */}
           
           {/* Subtle industrial precision grid */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem]" />
+          {/* <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem]" /> */}
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-left">
-          {/* Breadcrumb Navigation */}
-          <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs text-slate-400 mb-6 font-sans">
-            <Link href="/" className="hover:text-white transition-colors">
-              Home
-            </Link>
-            <span className="text-slate-600">/</span>
-            <Link href="/products" className="hover:text-white transition-colors">
-              Products
-            </Link>
-            <span className="text-slate-600">/</span>
-            <span className="text-slate-200 font-medium truncate">
-              Restaurant &amp; Hotel Kitchen Equipment
-            </span>
-          </nav>
-
           <div className="max-w-4xl space-y-6">
             {/* Main H1 - Two tone matching Home.jsx line 727 */}
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold leading-tight font-display tracking-tight">

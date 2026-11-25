@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useId } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -16,18 +16,64 @@ import {
   Wrench,
   DraftingCompass,
   Boxes,
-  Compass,
   Check,
   Send,
-  Sparkles,
   ShieldCheck,
   Truck,
-  Flame,
+  Settings,
+  Users,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import PageWrapper from '../components/PageWrapper';
+import ClientMarquee from '../components/ClientMarquee';
 import { productsList } from '../data/products';
 import { submitContactInquiry } from '../lib/api';
+
+// Client Brands Logos (from Home.jsx)
+import brandimg1 from '../assets/brand_img01.png';
+import brandimg2 from '../assets/brand_img02.png';
+import brandimg3 from '../assets/brand_img03.png';
+import brandimg4 from '../assets/brand_img04.png';
+import brandimg5 from '../assets/brand_img05.png';
+import brandimg6 from '../assets/brand_img06.png';
+import brandimg8 from '../assets/brand_img08.png';
+import brandimg9 from '../assets/brand_img09.png';
+import brandimg11 from '../assets/brand_img11.png';
+import brandimg12 from '../assets/brand_img12.png';
+import brandimg13 from '../assets/brand_img13.png';
+import brandimg16 from '../assets/sattara2n.png';
+import brandimg17 from '../assets/supreme2.webp';
+import brandimg18 from '../assets/mfc.webp';
+import brandimg19 from '../assets/eatveg.webp';
+
+const brandLogos = [
+  brandimg8,
+  brandimg6,
+  brandimg11,
+  brandimg12,
+  brandimg16,
+  brandimg9,
+  brandimg17,
+  brandimg18,
+  brandimg19,
+];
+
+const brandLogosinmobile = [
+  brandimg8,
+  brandimg6,
+  brandimg11,
+  brandimg12,
+  brandimg13,
+  brandimg16,
+  brandimg9,
+  brandimg1,
+  brandimg2,
+  brandimg3,
+  brandimg4,
+  brandimg5,
+  brandimg18,
+  brandimg19,
+];
 
 const getSrc = (img) => {
   if (!img) return '/slider1.webp';
@@ -124,66 +170,49 @@ export default function RestaurantHotelLanding() {
     }
   };
 
-  // Find images from existing catalog
+  // Find images from existing catalog & public categories
   const fryerProduct = productsList.find((p) => p.id === 'COMMERCIAL-DEEP-FRYER-GAS-AUTOMATIC') || {
     image: '/category/food.png',
   };
-  const ovenProduct = productsList.find((p) => p.id === 'DA-M-GBO-1D2T') || {
-    image: '/category/baking.png',
-  };
-  const mixerProduct = productsList.find((p) => p.id === 'DH-F-FREQUENCY-CHANGER-DOUGH-MIXERid') || {
-    image: '/category/food.png',
-  };
-  const cookingProduct = productsList.find((p) => p.id === 'Dacota4BurnerCookingRangeStandardOven') || {
-    image: '/category/cooking.png',
-  };
-  const ssProduct = productsList.find((p) => p.id === 'WORK-TABLE-WITH-OVERSHELF') || {
-    image: '/category/stain.png',
-  };
 
-  // Categories configuration for Section 2
+  // 5 Essential Product Categories matching Home.jsx 5-card layout & styling
   const equipmentCategories = [
     {
       title: 'Commercial Deep Fryers',
-      description:
-        'Heavy-duty gas and electric open fryers and automated broast pressure fryers engineered for high-volume chicken, fries, and snack frying with rapid oil recovery.',
-      image: fryerProduct.image,
+      description: 'Heavy-duty open and automatic broast fryers built for high-volume rapid oil recovery.',
+      image: fryerProduct.image || '/category/food.png',
       categoryUrl: '/products/category/food-preparation-machines',
       featuredUrl: '/products/COMMERCIAL-DEEP-FRYER-GAS-AUTOMATIC',
       featuredLabel: 'Gas Automatic Deep Fryer',
     },
     {
       title: 'Deck Ovens',
-      description:
-        'Multi-deck gas and electric commercial baking ovens with stone bases and independent heat controls for artisanal breads, pastries, sponge cakes, and high-temp pizzas.',
-      image: ovenProduct.image,
+      description: 'Industrial multi-deck gas and electric baking ovens with precision stone heat control.',
+      image: '/category/baking.png',
       categoryUrl: '/products/category/baking-equipments',
       featuredUrl: '/products/DA-M-GBO-1D2T',
-      featuredLabel: '1-Deck & Multi-Deck Baking Ovens',
+      featuredLabel: '1-Deck & Multi-Deck Ovens',
     },
     {
       title: 'Commercial Food Mixers',
-      description:
-        'Industrial planetary dough mixers and frequency-changer food mixers designed to handle dense doughs, batters, and sauces with multi-speed durability.',
-      image: mixerProduct.image,
+      description: 'Planetary dough mixers and frequency-changer food mixers for commercial bakeries.',
+      image: '/category/food.png',
       categoryUrl: '/products/category/food-preparation-machines',
       featuredUrl: '/products/DH-F-FREQUENCY-CHANGER-DOUGH-MIXERid',
       featuredLabel: 'Planetary Dough Mixers',
     },
     {
       title: 'Cooking Equipment',
-      description:
-        'Commercial 4-burner and 6-burner gas cooking ranges with built-in standard ovens, shawaya rotisserie machines, and heavy cooking lines built for long hours.',
-      image: cookingProduct.image,
+      description: 'Commercial 4 & 6 burner gas cooking ranges with standard ovens and shawaya rotisseries.',
+      image: '/category/cooking.png',
       categoryUrl: '/products/category/cooking-equipments',
       featuredUrl: '/products/Dacota4BurnerCookingRangeStandardOven',
       featuredLabel: 'Commercial Cooking Ranges',
     },
     {
       title: 'Stainless Steel Kitchen Fabrication',
-      description:
-        'Custom-fabricated food-grade SS304 and SS202 work tables with undershelves/overshelves, wash sinks, exhaust hoods, counters, and storage racks built to your floor layout.',
-      image: ssProduct.image,
+      description: 'Food-grade SS304/SS202 prep tables, overshelves, sinks, and commercial exhaust hoods.',
+      image: '/category/stain.png',
       categoryUrl: '/products/category/stainless-steel-fabrications',
       featuredUrl: '/products/WORK-TABLE-WITH-OVERSHELF',
       featuredLabel: 'SS Work Tables & Overshelves',
@@ -318,10 +347,10 @@ export default function RestaurantHotelLanding() {
   return (
     <PageWrapper>
       {/* =========================================================================
-          SECTION 1: HERO
+          SECTION 1: HERO (Matches Home.jsx typography, button styles & dark hero feel)
           ========================================================================= */}
       <section className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 bg-[#0F172A] text-white overflow-hidden">
-        {/* Background glow effects */}
+        {/* Background glow effects matching Home.jsx */}
         <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#DE1D3A]/20 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#DE1D3A]/10 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
@@ -343,181 +372,260 @@ export default function RestaurantHotelLanding() {
           </nav>
 
           <div className="max-w-4xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#DE1D3A]/15 border border-[#DE1D3A]/30 text-[#DE1D3A] text-xs font-bold uppercase tracking-wider rounded-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#DE1D3A] animate-pulse" />
-              Pan-India Kitchen Engineering &amp; AMC
-            </div>
-
-            {/* Main H1 */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white font-display tracking-tight leading-tight">
-              Restaurant and Hotel Kitchen Equipment Manufacturer &amp; Supplier in India
+            {/* Main H1 - Two tone matching Home.jsx line 727 */}
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold leading-tight font-display tracking-tight">
+              <span className="text-white">Restaurant and Hotel Kitchen Equipment</span>{' '}
+              <span className="text-[#ec3d57] [text-shadow:_0_2px_12px_rgba(222,29,58,0.2)]">
+                Manufacturer &amp; Supplier in India
+              </span>
             </h1>
 
-            {/* Description */}
-            <p className="text-slate-300 text-base sm:text-lg lg:text-xl leading-relaxed max-w-3xl font-sans">
+            {/* Description matching Home.jsx paragraph style */}
+            <p className="text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed font-sans max-w-3xl font-normal">
               Looking for reliable restaurant and hotel kitchen equipment? We manufacture and supply high-quality commercial kitchen equipment designed for restaurants, hotels, bakeries, and cloud kitchens.
             </p>
 
             {/* Contextual links paragraph */}
-            <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-2xl font-sans">
-              From high-efficiency <Link href="/products/category/cooking-equipments" className="text-[#DE1D3A] hover:underline">commercial cooking equipment</Link> and heavy-duty <Link href="/products/category/baking-equipments" className="text-[#DE1D3A] hover:underline">deck ovens</Link> to precision <Link href="/products/category/stainless-steel-fabrications" className="text-[#DE1D3A] hover:underline">stainless steel kitchen fabrication</Link>, Cobolt delivers turnkey setups engineered to fit your floor layout, power supply, and daily customer volume.
+            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-2xl font-sans">
+              From high-efficiency{' '}
+              <Link href="/products/category/cooking-equipments" className="text-[#DE1D3A] hover:underline font-semibold">
+                commercial cooking equipment
+              </Link>{' '}
+              and heavy-duty{' '}
+              <Link href="/products/category/baking-equipments" className="text-[#DE1D3A] hover:underline font-semibold">
+                deck ovens
+              </Link>{' '}
+              to precision{' '}
+              <Link href="/products/category/stainless-steel-fabrications" className="text-[#DE1D3A] hover:underline font-semibold">
+                stainless steel kitchen fabrication
+              </Link>
+              , Cobolt delivers turnkey setups engineered to fit your floor layout, power supply, and daily customer volume.
             </p>
 
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
+            {/* Clear Action Buttons matching Home.jsx lines 742-756 */}
+            <div className="flex flex-wrap items-center gap-4 pt-4">
               <button
                 type="button"
                 onClick={() => scrollToSection('enquiry-form')}
-                className="px-8 py-4 bg-gradient-to-r from-[#DE1D3A] to-[#B7152D] hover:from-[#B7152D] hover:to-[#DE1D3A] text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl shadow-lg shadow-[#DE1D3A]/30 hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
+                className="px-5 py-2.5 sm:px-6 sm:py-3 bg-[#DE1D3A] hover:bg-[#B7152D] text-white text-sm font-semibold rounded-md shadow-lg shadow-[#DE1D3A]/30 hover:shadow-xl transition-all duration-300 flex items-center group font-sans cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
               >
                 <span>Get a Free Equipment Quote</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
 
               <button
                 type="button"
                 onClick={() => scrollToSection('equipment-categories')}
-                className="px-8 py-4 bg-white/10 hover:bg-white/15 text-white border border-white/20 text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
+                className="px-5 py-2.5 sm:px-6 sm:py-3 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold rounded-md border border-white/20 shadow-sm transition-all duration-300 font-sans hover:-translate-y-0.5 active:translate-y-0 flex items-center cursor-pointer"
               >
                 <span>Browse Equipment by Category</span>
-                <ChevronDown className="w-4 h-4" />
+                <ChevronDown className="w-4 h-4 ml-2" />
               </button>
-            </div>
-
-            {/* Trust Highlights Strip */}
-            <div className="pt-8 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-sans text-slate-300">
-              <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-[#DE1D3A]" />
-                <span>Food-Grade SS304/SS202</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-[#DE1D3A]" />
-                <span>In-House Manufacturing</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-[#DE1D3A]" />
-                <span>All-India Delivery &amp; Setup</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-[#DE1D3A]" />
-                <span>AMC &amp; Technician Support</span>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 2: ESSENTIAL RESTAURANT AND HOTEL KITCHEN EQUIPMENT
+          SECTION 2A: TRUST BAR (Matches Home.jsx Section 2 lines 764-834)
           ========================================================================= */}
-      <section id="equipment-categories" className="py-20 sm:py-28 bg-[#F8FAFC] scroll-mt-20">
+      <section className="py-3 sm:py-7 lg:py-8 bg-[#F8FAFC] border-b border-gray-200 text-gray-900 overflow-hidden">
+        {/* Mobile View: Clean single flex-row */}
+        <div className="sm:hidden px-3 py-2 flex flex-row items-center justify-between text-center max-w-md mx-auto">
+          <div className="flex-1 flex flex-col items-center justify-center text-center px-1">
+            <span className="font-medium text-lg xs:text-xl text-slate-900 tracking-tight leading-none">6+</span>
+            <h3 className="font-semibold text-[11px] xs:text-xs text-slate-600 tracking-tight leading-tight mt-1 text-center">
+              Years Experience
+            </h3>
+          </div>
+          <div className="flex-1 flex flex-col items-center justify-center text-center px-1">
+            <span className="font-medium text-lg xs:text-xl text-slate-900 tracking-tight leading-none">3000+</span>
+            <h3 className="font-semibold text-[11px] xs:text-xs text-slate-600 tracking-tight leading-tight mt-1 text-center">
+              Customers Served
+            </h3>
+          </div>
+          <div className="flex-1 flex flex-col items-center justify-center text-center px-1">
+            <span className="font-medium text-lg xs:text-xl text-slate-900 tracking-tight leading-none">100%</span>
+            <h3 className="font-semibold text-[11px] xs:text-xs text-slate-600 tracking-tight leading-tight mt-1 text-center">
+              SS304/SS202
+            </h3>
+          </div>
+          <div className="flex-1 flex flex-col items-center justify-center text-center px-1">
+            <span className="font-medium text-lg xs:text-xl text-slate-900 tracking-tight leading-none">All India</span>
+            <h3 className="font-semibold text-[11px] xs:text-xs text-slate-600 tracking-tight leading-tight mt-1 text-center">
+              Delivery &amp; AMC
+            </h3>
+          </div>
+        </div>
+
+        {/* Tablet & Desktop View: 4-Column Divider Bar */}
+        <div className="hidden sm:block max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-16">
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-gray-200">
+            <div className="py-3.5 sm:py-3 lg:py-1 lg:pr-6 xl:pr-8">
+              <div className="flex items-center gap-3.5 sm:gap-4">
+                <div className="shrink-0 flex items-center justify-center">
+                  <Settings className="sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-slate-700" strokeWidth={1.75} />
+                </div>
+                <div className="min-w-0 flex flex-col justify-center text-left">
+                  <h3 className="font-medium sm:text-sm lg:text-[15px] xl:text-base text-gray-900 tracking-tight leading-snug">
+                    6+ Years Experience
+                  </h3>
+                  <p className="text-xs sm:text-[13px] text-gray-500 font-normal leading-normal mt-0.5 sm:mt-1">
+                    Serving food businesses since 2020
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="py-3.5 sm:py-3 lg:py-1 lg:px-6 xl:px-8 sm:px-4">
+              <div className="flex items-center gap-3.5 sm:gap-4">
+                <div className="shrink-0 flex items-center justify-center">
+                  <Users className="sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-slate-700" strokeWidth={1.75} />
+                </div>
+                <div className="min-w-0 flex flex-col justify-center text-left">
+                  <h3 className="font-medium sm:text-sm lg:text-[15px] xl:text-base text-gray-900 tracking-tight leading-snug">
+                    3000+ Customers Served
+                  </h3>
+                  <p className="text-xs sm:text-[13px] text-gray-500 font-normal leading-normal mt-0.5 sm:mt-1">
+                    Trusted across hospitality brands
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="py-3.5 sm:py-3 lg:py-1 lg:px-6 xl:px-8 sm:px-4">
+              <div className="flex items-center gap-3.5 sm:gap-4">
+                <div className="shrink-0 flex items-center justify-center">
+                  <ShieldCheck className="sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-slate-700" strokeWidth={1.75} />
+                </div>
+                <div className="min-w-0 flex flex-col justify-center text-left">
+                  <h3 className="font-medium sm:text-sm lg:text-[15px] xl:text-base text-gray-900 tracking-tight leading-snug">
+                    Food-Grade Stainless Steel
+                  </h3>
+                  <p className="text-xs sm:text-[13px] text-gray-500 font-normal leading-normal mt-0.5 sm:mt-1">
+                    In-house SS304 and SS202 fabrication
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="py-3.5 sm:py-3 lg:py-1 lg:pl-6 xl:pl-8 sm:pl-6">
+              <div className="flex items-center gap-3.5 sm:gap-4">
+                <div className="shrink-0 flex items-center justify-center">
+                  <Truck className="sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-slate-700" strokeWidth={1.75} />
+                </div>
+                <div className="min-w-0 flex flex-col justify-center text-left">
+                  <h3 className="font-medium sm:text-sm lg:text-[15px] xl:text-base text-gray-900 tracking-tight leading-snug">
+                    All-India Delivery &amp; Setup
+                  </h3>
+                  <p className="text-xs sm:text-[13px] text-gray-500 font-normal leading-normal mt-0.5 sm:mt-1">
+                    On-site installation &amp; AMC support
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Client Marquee Strip matching Home.jsx lines 836-842 */}
+      <ClientMarquee
+        brandLogos={brandLogos}
+        brandLogosinmobile={brandLogosinmobile}
+      />
+
+      {/* =========================================================================
+          SECTION 2B: ESSENTIAL RESTAURANT AND HOTEL KITCHEN EQUIPMENT
+          (Matches Home.jsx Section 3 lines 846-904: 5-column grid & card styles)
+          ========================================================================= */}
+      <section id="equipment-categories" className="py-14 sm:py-20 bg-[#F8FAFC] relative scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-18 space-y-3">
-            <span className="font-sans font-semibold tracking-wider text-xs text-[#DE1D3A] uppercase px-3.5 py-1.5 bg-[#FCE8EC]/70 rounded-full border border-[#DE1D3A]/20 inline-flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#DE1D3A]" />
-              Core Product Categories
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111827] font-display tracking-tight">
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-2">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium text-[#111827] font-display capitalize tracking-tight">
               Essential Restaurant and Hotel Kitchen Equipment
             </h2>
-            <p className="text-[#64748B] text-sm sm:text-base leading-relaxed">
-              Explore our comprehensive range of heavy-duty commercial food machinery and modular stainless steel layouts, engineered for commercial kitchens across India.
+            <p className="text-[#6B7280] text-sm sm:text-base leading-relaxed">
+              Explore our core commercial kitchen machinery divisions engineered for restaurants, hotels, bakeries, and cloud kitchens across India.
             </p>
           </div>
 
-          {/* Categories Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {equipmentCategories.map((item, idx) => {
-              const imgSrc = getSrc(item.image);
-              return (
-                <div
-                  key={idx}
-                  className="group bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-[#DE1D3A]/30 transition-all duration-300 flex flex-col justify-between overflow-hidden hover:-translate-y-1.5 text-left"
+          {/* 5 Prominent Category Cards (Matches Home.jsx lines 857-891) */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+            {equipmentCategories.map((cat) => (
+              <div
+                key={cat.title}
+                className="group bg-[#F8FAFC] rounded-3xl hover:shadow-[0_12px_28px_rgba(0,0,0,0.08)] transition-all duration-300 p-5 sm:p-6 flex flex-col items-center justify-between text-center hover:-translate-y-1.5 cursor-pointer"
+              >
+                {/* Category Image Frame */}
+                <Link
+                  href={cat.categoryUrl}
+                  className="relative w-full rounded-2xl bg-[#F8FAFC] group-hover:from-red-50/40 group-hover:via-white group-hover:to-red-50/30 border border-gray-400/5 group-hover:border-red-100/80 h-36 sm:h-44 md:h-48 flex items-center justify-center p-3 sm:p-4 mb-3 transition-all duration-300 shadow-[inset_0_1px_3px_rgba(0,0,0,0.02)] group-hover:shadow-[0_8px_20px_rgba(222,29,58,0.06)] overflow-hidden"
                 >
-                  <div>
-                    {/* Image Area */}
-                    <Link
-                      href={item.categoryUrl}
-                      className="block relative h-56 sm:h-64 bg-slate-50/50 flex items-center justify-center p-6 border-b border-slate-100 overflow-hidden"
-                    >
-                      <Image
-                        src={imgSrc}
-                        alt={`${item.title} - Cobolt Machineries`}
-                        width={360}
-                        height={360}
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 360px"
-                        loading="lazy"
-                        className="max-h-full max-w-full object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </Link>
+                  <Image
+                    src={getSrc(cat.image)}
+                    alt={`${cat.title} - Cobolt Machineries`}
+                    width={260}
+                    height={260}
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 220px"
+                    loading="lazy"
+                    className="max-h-full max-w-full object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.08)] group-hover:drop-shadow-[0_10px_20px_rgba(0,0,0,0.12)] group-hover:scale-105 transition-all duration-300"
+                  />
+                </Link>
 
-                    {/* Content Area */}
-                    <div className="p-6 sm:p-7 space-y-3">
-                      <h3 className="font-display font-bold text-lg sm:text-xl text-[#111827] group-hover:text-[#DE1D3A] transition-colors">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
-                        {item.description}
-                      </p>
-                      {/* Featured Model Anchor */}
-                      <div className="pt-2 text-xs text-slate-500">
-                        Popular model:{' '}
-                        <Link href={item.featuredUrl} className="text-[#DE1D3A] font-semibold hover:underline">
-                          {item.featuredLabel}
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
+                {/* Category Title & Description & Link */}
+                <div className="w-full flex flex-col items-center pt-1">
+                  <Link href={cat.categoryUrl}>
+                    <h3 className="font-bold text-xs sm:text-sm lg:text-[15px] text-gray-900 group-hover:text-[#DE1D3A] transition-colors leading-snug line-clamp-2 min-h-[2.5rem] flex items-center justify-center">
+                      {cat.title}
+                    </h3>
+                  </Link>
 
-                  {/* Card Action Link */}
-                  <div className="p-6 sm:p-7 pt-0">
-                    <Link
-                      href={item.categoryUrl}
-                      className="w-full py-3 px-4 rounded-xl bg-slate-900 group-hover:bg-[#DE1D3A] text-white transition-colors duration-300 flex items-center justify-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider shadow-sm"
-                    >
-                      <span>View Products</span>
-                      <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                    </Link>
-                  </div>
+                  <p className="text-[11px] sm:text-xs text-[#6B7280] leading-relaxed font-sans line-clamp-3 mt-1.5 mb-3">
+                    {cat.description}
+                  </p>
+
+                  <Link
+                    href={cat.categoryUrl}
+                    className="mt-auto text-xs sm:text-sm font-semibold text-red-500 group-hover:text-[#DE1D3A] transition-colors inline-flex items-center gap-1 font-sans"
+                  >
+                    <span>View Products</span>
+                    <span className="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+                  </Link>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
 
-          {/* Quick link to all products catalog */}
-          <div className="mt-12 text-center">
+          {/* All Product Button (Matches Home.jsx lines 893-902) */}
+          <div className="mt-10 sm:mt-12 text-center flex justify-center">
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#DE1D3A] hover:underline font-sans"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-gradient-to-r from-[#DE1D3A] to-[#B7152D] hover:from-[#B7152D] hover:to-[#DE1D3A] text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl shadow-lg shadow-[#DE1D3A]/20 hover:shadow-xl hover:shadow-[#DE1D3A]/30 hover:scale-[1.02] active:scale-95 transition-all duration-300 group cursor-pointer"
             >
-              <span>Explore our full catalog of 90+ industrial machines</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>all product</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 3: ENQUIRY FORM
+          SECTION 3: ENQUIRY FORM (Matches Contact.jsx inputs & Cobolt branding)
           ========================================================================= */}
-      <section id="enquiry-form" className="py-20 sm:py-28 bg-white border-y border-slate-200/80 scroll-mt-20">
+      <section id="enquiry-form" className="py-16 sm:py-24 bg-white border-y border-[#E5E7EB] scroll-mt-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
-            <span className="font-sans font-semibold tracking-wider text-xs text-[#DE1D3A] uppercase px-3.5 py-1.5 bg-[#FCE8EC]/70 rounded-full border border-[#DE1D3A]/20 inline-flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#DE1D3A]" />
-              B2B Equipment Consultation
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111827] font-display tracking-tight">
-              Request a Free Quote
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-2">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium text-[#111827] font-display tracking-tight">
+              Request a Free Equipment Quote
             </h2>
-            <p className="text-[#64748B] text-sm sm:text-base leading-relaxed">
+            <p className="text-[#6B7280] text-sm sm:text-base leading-relaxed">
               Tell us about your kitchen requirements, daily covers, and timeline. Our commercial kitchen engineers will share an itemized equipment estimate.
             </p>
           </div>
 
-          <div className="bg-[#F8FAFC] border border-slate-200 rounded-3xl p-6 sm:p-10 md:p-12 shadow-lg shadow-slate-100">
+          <div className="bg-[#F8FAFC] border border-[#E5E7EB] rounded-3xl p-6 sm:p-10 md:p-12 shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
             {isSubmitted ? (
-              <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-900 text-left space-y-2 animate-fadeIn">
+              <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-900 text-left space-y-2">
                 <div className="flex items-center gap-2 font-bold text-sm sm:text-base text-emerald-800">
                   <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
                   <span>Equipment Quote Request Received!</span>
@@ -548,8 +656,8 @@ export default function RestaurantHotelLanding() {
               <form onSubmit={handleSubmit} className="space-y-6 text-left">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {/* Full Name */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="landing-name" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                  <div className="group relative">
+                    <label htmlFor="landing-name" className="block text-xs font-bold uppercase tracking-wider text-[#6B7280] mb-2">
                       Full Name *
                     </label>
                     <div className="relative">
@@ -559,21 +667,21 @@ export default function RestaurantHotelLanding() {
                         name="name"
                         value={formData.name}
                         onChange={handleInputChange}
-                        className={`w-full pl-10 pr-4 py-3 bg-white text-sm text-slate-900 rounded-xl border ${
-                          formErrors.name ? 'border-[#DE1D3A] ring-1 ring-[#DE1D3A]' : 'border-slate-200 focus:border-[#DE1D3A]'
-                        } focus:outline-none focus:ring-2 focus:ring-[#DE1D3A]/20 transition-all`}
+                        className={`w-full pl-10 pr-4 py-3 bg-[#FFFFFF] text-sm text-[#111827] rounded-xl border ${
+                          formErrors.name ? 'border-[#DE1D3A] focus:ring-[#DE1D3A]/20' : 'border-[#E5E7EB] focus:ring-[#DE1D3A]/10'
+                        } focus:outline-none focus:ring-4 focus:border-[#DE1D3A] transition-all duration-300`}
                         placeholder="e.g. Vikram Singhania"
                       />
-                      <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <User className="w-4 h-4 text-[#6B7280]/65 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none group-focus-within:text-[#DE1D3A] transition-colors duration-300" />
                     </div>
                     {formErrors.name && (
-                      <p className="text-[#DE1D3A] text-xs font-semibold">{formErrors.name}</p>
+                      <p className="text-[#DE1D3A] text-[10px] font-semibold mt-1.5">{formErrors.name}</p>
                     )}
                   </div>
 
                   {/* Company / Business Name */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="landing-company" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                  <div className="group relative">
+                    <label htmlFor="landing-company" className="block text-xs font-bold uppercase tracking-wider text-[#6B7280] mb-2">
                       Company / Business Name
                     </label>
                     <div className="relative">
@@ -583,18 +691,18 @@ export default function RestaurantHotelLanding() {
                         name="company"
                         value={formData.company}
                         onChange={handleInputChange}
-                        className="w-full pl-10 pr-4 py-3 bg-white text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-[#DE1D3A] focus:outline-none focus:ring-2 focus:ring-[#DE1D3A]/20 transition-all"
+                        className="w-full pl-10 pr-4 py-3 bg-[#FFFFFF] text-sm text-[#111827] rounded-xl border border-[#E5E7EB] focus:ring-[#DE1D3A]/10 focus:outline-none focus:ring-4 focus:border-[#DE1D3A] transition-all duration-300"
                         placeholder="e.g. Spice Route Hospitality"
                       />
-                      <Building className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Building className="w-4 h-4 text-[#6B7280]/65 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none group-focus-within:text-[#DE1D3A] transition-colors duration-300" />
                     </div>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {/* Phone Number */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="landing-phone" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                  <div className="group relative">
+                    <label htmlFor="landing-phone" className="block text-xs font-bold uppercase tracking-wider text-[#6B7280] mb-2">
                       Phone Number *
                     </label>
                     <div className="relative">
@@ -604,21 +712,21 @@ export default function RestaurantHotelLanding() {
                         name="phone"
                         value={formData.phone}
                         onChange={handleInputChange}
-                        className={`w-full pl-10 pr-4 py-3 bg-white text-sm text-slate-900 rounded-xl border ${
-                          formErrors.phone ? 'border-[#DE1D3A] ring-1 ring-[#DE1D3A]' : 'border-slate-200 focus:border-[#DE1D3A]'
-                        } focus:outline-none focus:ring-2 focus:ring-[#DE1D3A]/20 transition-all`}
+                        className={`w-full pl-10 pr-4 py-3 bg-[#FFFFFF] text-sm text-[#111827] rounded-xl border ${
+                          formErrors.phone ? 'border-[#DE1D3A] focus:ring-[#DE1D3A]/20' : 'border-[#E5E7EB] focus:ring-[#DE1D3A]/10'
+                        } focus:outline-none focus:ring-4 focus:border-[#DE1D3A] transition-all duration-300`}
                         placeholder="e.g. +91 90617 82023"
                       />
-                      <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Phone className="w-4 h-4 text-[#6B7280]/65 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none group-focus-within:text-[#DE1D3A] transition-colors duration-300" />
                     </div>
                     {formErrors.phone && (
-                      <p className="text-[#DE1D3A] text-xs font-semibold">{formErrors.phone}</p>
+                      <p className="text-[#DE1D3A] text-[10px] font-semibold mt-1.5">{formErrors.phone}</p>
                     )}
                   </div>
 
                   {/* Email Address */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="landing-email" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                  <div className="group relative">
+                    <label htmlFor="landing-email" className="block text-xs font-bold uppercase tracking-wider text-[#6B7280] mb-2">
                       Email Address
                     </label>
                     <div className="relative">
@@ -628,22 +736,22 @@ export default function RestaurantHotelLanding() {
                         name="email"
                         value={formData.email}
                         onChange={handleInputChange}
-                        className={`w-full pl-10 pr-4 py-3 bg-white text-sm text-slate-900 rounded-xl border ${
-                          formErrors.email ? 'border-[#DE1D3A] ring-1 ring-[#DE1D3A]' : 'border-slate-200 focus:border-[#DE1D3A]'
-                        } focus:outline-none focus:ring-2 focus:ring-[#DE1D3A]/20 transition-all`}
+                        className={`w-full pl-10 pr-4 py-3 bg-[#FFFFFF] text-sm text-[#111827] rounded-xl border ${
+                          formErrors.email ? 'border-[#DE1D3A] focus:ring-[#DE1D3A]/20' : 'border-[#E5E7EB] focus:ring-[#DE1D3A]/10'
+                        } focus:outline-none focus:ring-4 focus:border-[#DE1D3A] transition-all duration-300`}
                         placeholder="e.g. purchasing@hotelspicewind.com"
                       />
-                      <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Mail className="w-4 h-4 text-[#6B7280]/65 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none group-focus-within:text-[#DE1D3A] transition-colors duration-300" />
                     </div>
                     {formErrors.email && (
-                      <p className="text-[#DE1D3A] text-xs font-semibold">{formErrors.email}</p>
+                      <p className="text-[#DE1D3A] text-[10px] font-semibold mt-1.5">{formErrors.email}</p>
                     )}
                   </div>
                 </div>
 
                 {/* Equipment Required Dropdown */}
-                <div className="space-y-1.5">
-                  <label htmlFor="landing-category" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                <div className="group relative">
+                  <label htmlFor="landing-category" className="block text-xs font-bold uppercase tracking-wider text-[#6B7280] mb-2">
                     Equipment Required *
                   </label>
                   <div className="relative">
@@ -652,7 +760,7 @@ export default function RestaurantHotelLanding() {
                       name="category"
                       value={formData.category}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-white text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-[#DE1D3A] focus:outline-none focus:ring-2 focus:ring-[#DE1D3A]/20 transition-all appearance-none cursor-pointer"
+                      className="w-full px-4 py-3 bg-[#FFFFFF] text-sm text-[#111827] rounded-xl border border-[#E5E7EB] focus:ring-[#DE1D3A]/10 focus:outline-none focus:ring-4 focus:border-[#DE1D3A] transition-all duration-300 appearance-none cursor-pointer"
                     >
                       <option value="Commercial Deep Fryers">Commercial Deep Fryers (Gas &amp; Electric)</option>
                       <option value="Deck Ovens">Deck Ovens &amp; Bakery Equipment</option>
@@ -670,8 +778,8 @@ export default function RestaurantHotelLanding() {
                 </div>
 
                 {/* Message / Requirements */}
-                <div className="space-y-1.5">
-                  <label htmlFor="landing-message" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                <div className="group relative">
+                  <label htmlFor="landing-message" className="block text-xs font-bold uppercase tracking-wider text-[#6B7280] mb-2">
                     Message / Requirements
                   </label>
                   <textarea
@@ -680,17 +788,17 @@ export default function RestaurantHotelLanding() {
                     rows="4"
                     value={formData.message}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 bg-white text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-[#DE1D3A] focus:outline-none focus:ring-2 focus:ring-[#DE1D3A]/20 transition-all"
+                    className="w-full px-4 py-3 bg-[#FFFFFF] text-sm text-[#111827] rounded-xl border border-[#E5E7EB] focus:ring-[#DE1D3A]/10 focus:outline-none focus:ring-4 focus:border-[#DE1D3A] transition-all duration-300"
                     placeholder="Provide details about your kitchen layout, capacity requirements, daily covers, or power setup..."
                   />
                 </div>
 
-                {/* Submit button */}
+                {/* Submit button matching Home.jsx & Contact.jsx */}
                 <div>
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full px-8 py-4 bg-gradient-to-r from-[#DE1D3A] to-[#B7152D] hover:from-[#B7152D] hover:to-[#DE1D3A] text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl shadow-lg shadow-[#DE1D3A]/25 hover:scale-[1.01] active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
+                    className="w-full py-4 bg-gradient-to-r from-[#DE1D3A] to-[#B7152D] hover:from-[#B7152D] hover:to-[#DE1D3A] text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl shadow-lg shadow-[#DE1D3A]/20 hover:shadow-xl hover:shadow-[#DE1D3A]/30 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
                   >
                     {isSubmitting ? (
                       <span className="flex items-center gap-2">
@@ -723,19 +831,15 @@ export default function RestaurantHotelLanding() {
       </section>
 
       {/* =========================================================================
-          SECTION 4: WHY CHOOSE COBOLT?
+          SECTION 4: WHY CHOOSE COBOLT (Matches Home.jsx Section 4 style)
           ========================================================================= */}
-      <section className="py-20 sm:py-28 bg-[#F8FAFC]">
+      <section className="py-16 sm:py-24 bg-[#F8FAFC] border-b border-[#E5E7EB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-18 space-y-3">
-            <span className="font-sans font-semibold tracking-wider text-xs text-[#DE1D3A] uppercase px-3.5 py-1.5 bg-[#FCE8EC]/70 rounded-full border border-[#DE1D3A]/20 inline-flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#DE1D3A]" />
-              Engineering Advantage
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111827] font-display tracking-tight">
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-2">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium text-[#111827] font-display capitalize tracking-tight">
               Why Choose Cobolt
             </h2>
-            <p className="text-[#64748B] text-sm sm:text-base leading-relaxed">
+            <p className="text-[#6B7280] text-sm sm:text-base leading-relaxed">
               We eliminate the friction of juggling multiple equipment vendors by providing in-house stainless steel manufacturing, certified specialist machinery, and nationwide technical support.
             </p>
           </div>
@@ -746,16 +850,16 @@ export default function RestaurantHotelLanding() {
               return (
                 <div
                   key={idx}
-                  className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-sm hover:shadow-lg hover:border-[#DE1D3A]/30 transition-all duration-300 flex flex-col justify-between"
+                  className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E5E7EB] hover:shadow-[0_12px_28px_rgba(0,0,0,0.06)] hover:border-red-100/80 transition-all duration-300 flex flex-col justify-between"
                 >
-                  <div className="space-y-4">
-                    <div className="w-12 h-12 rounded-2xl bg-[#DE1D3A]/10 text-[#DE1D3A] flex items-center justify-center">
-                      <IconComp className="w-6 h-6" />
+                  <div className="space-y-3">
+                    <div className="w-10 h-10 rounded-xl bg-red-50 text-[#DE1D3A] flex items-center justify-center">
+                      <IconComp className="w-5 h-5" />
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-[#111827] font-display">
+                    <h3 className="text-lg sm:text-xl font-bold text-[#111827] font-display">
                       {idx + 1}. {item.title}
                     </h3>
-                    <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-sans">
+                    <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed font-sans">
                       {item.description}
                     </p>
                   </div>
@@ -764,51 +868,47 @@ export default function RestaurantHotelLanding() {
             })}
           </div>
 
-          {/* Contextual link to About Us */}
-          <div className="mt-12 text-center">
+          {/* Contextual link to About Us matching Home.jsx line 960 */}
+          <div className="mt-10 text-center">
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#DE1D3A] hover:underline font-sans"
+              className="inline-flex items-center text-[#DE1D3A] hover:text-[#B7152D] font-bold text-sm transition-colors duration-200 group"
             >
               <span>Learn more about our Malappuram manufacturing facility &amp; engineering standards</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 ml-1.5 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 5: HOW IT WORKS
+          SECTION 5: HOW IT WORKS (Structured process workflow)
           ========================================================================= */}
-      <section className="py-20 sm:py-28 bg-white border-y border-slate-200/80">
+      <section className="py-16 sm:py-24 bg-white border-b border-[#E5E7EB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-18 space-y-3">
-            <span className="font-sans font-semibold tracking-wider text-xs text-[#DE1D3A] uppercase px-3.5 py-1.5 bg-[#FCE8EC]/70 rounded-full border border-[#DE1D3A]/20 inline-flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#DE1D3A]" />
-              Four-Stage Execution
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111827] font-display tracking-tight">
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-2">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium text-[#111827] font-display capitalize tracking-tight">
               How It Works
             </h2>
-            <p className="text-[#64748B] text-sm sm:text-base leading-relaxed">
+            <p className="text-[#6B7280] text-sm sm:text-base leading-relaxed">
               A transparent, structured workflow ensuring your commercial kitchen equipment is sized accurately, fabricated properly, and commissioned seamlessly.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 text-left">
             {processSteps.map((step, idx) => (
               <div
                 key={idx}
-                className="relative bg-[#F8FAFC] rounded-3xl p-6 sm:p-8 border border-slate-200 hover:border-[#DE1D3A]/30 transition-all duration-300 flex flex-col justify-between"
+                className="bg-[#F8FAFC] rounded-2xl p-6 sm:p-7 border border-[#E5E7EB] hover:shadow-[0_12px_28px_rgba(0,0,0,0.06)] hover:border-red-100/80 transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="space-y-3">
-                  <span className="font-mono text-3xl font-extrabold text-[#DE1D3A]">
+                  <span className="font-mono text-2xl sm:text-3xl font-extrabold text-[#DE1D3A]">
                     {step.step}
                   </span>
-                  <h3 className="text-lg sm:text-xl font-bold text-[#111827] font-display">
+                  <h3 className="text-base sm:text-lg font-bold text-[#111827] font-display">
                     {step.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+                  <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed font-sans">
                     {step.description}
                   </p>
                 </div>
@@ -817,14 +917,14 @@ export default function RestaurantHotelLanding() {
           </div>
 
           {/* How It Works CTA */}
-          <div className="mt-12 text-center">
+          <div className="mt-10 sm:mt-12 text-center flex justify-center">
             <button
               type="button"
               onClick={() => scrollToSection('enquiry-form')}
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-[#DE1D3A] to-[#B7152D] hover:from-[#B7152D] hover:to-[#DE1D3A] text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl shadow-lg shadow-[#DE1D3A]/20 hover:scale-[1.02] active:scale-95 transition-all duration-300 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-gradient-to-r from-[#DE1D3A] to-[#B7152D] hover:from-[#B7152D] hover:to-[#DE1D3A] text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl shadow-lg shadow-[#DE1D3A]/20 hover:shadow-xl hover:shadow-[#DE1D3A]/30 hover:scale-[1.02] active:scale-95 transition-all duration-300 group cursor-pointer"
             >
               <span>Start With a Free Consultation</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
           </div>
         </div>
@@ -832,19 +932,20 @@ export default function RestaurantHotelLanding() {
 
       {/* =========================================================================
           SECTION 6: FREQUENTLY ASKED QUESTIONS
+          (Matches Home.jsx FAQ section exactly lines 984-1063)
           ========================================================================= */}
-      <section className="py-20 sm:py-28 bg-[#F8FAFC]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-            <span className="font-sans font-semibold tracking-wider text-xs text-[#DE1D3A] uppercase px-3.5 py-1.5 bg-[#FCE8EC]/70 rounded-full border border-[#DE1D3A]/20 inline-flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#DE1D3A]" />
-              Hospitality Equipment Insights
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111827] font-display tracking-tight">
+      <section className="py-20 md:py-28 bg-[#F8FAFC] border-b border-slate-200/80 relative overflow-hidden">
+        {/* Decorative background glows matching Home.jsx */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#DE1D3A]/5 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-slate-200/50 rounded-full blur-[100px] pointer-events-none" />
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-[#111827] font-display tracking-tight">
               Frequently Asked Questions
             </h2>
-            <p className="text-[#64748B] text-sm sm:text-base leading-relaxed">
-              Practical answers regarding restaurant equipment sizing, stainless steel grades, customization, and nationwide installation.
+            <p className="text-[#6B7280] text-sm sm:text-base leading-relaxed">
+              Common questions about commercial restaurant equipment sizing, stainless steel grades, customization, and pan-India setup.
             </p>
           </div>
 
@@ -863,11 +964,11 @@ export default function RestaurantHotelLanding() {
                   <button
                     type="button"
                     onClick={() => setExpandedFaq(isOpen ? null : index)}
-                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left font-display font-bold text-sm sm:text-base text-slate-900 hover:text-[#DE1D3A] transition-colors cursor-pointer group"
+                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left font-display font-bold text-sm sm:text-base text-slate-800 hover:text-[#DE1D3A] transition-colors cursor-pointer group"
                     aria-expanded={isOpen}
                   >
                     <span className="flex items-start gap-3">
-                      <span className="text-xs font-mono font-bold text-[#DE1D3A] px-2 py-0.5 bg-[#FCE8EC]/50 rounded mt-0.5 shrink-0">
+                      <span className="text-xs font-poppins font-thin text-[#8d8a8a] px-2 py-0.5 rounded mt-0.5 shrink-0">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <span className="group-hover:text-[#DE1D3A] transition-colors">
@@ -899,20 +1000,21 @@ export default function RestaurantHotelLanding() {
             })}
           </div>
 
+          {/* Direct Support Note matching Home.jsx lines 1048-1060 */}
           <div className="mt-12 text-center p-6 bg-white border border-slate-200/80 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
             <div className="text-center sm:text-left">
               <h4 className="font-display font-bold text-sm text-slate-900">
-                Have specific layout dimensions or customized equipment questions?
+                Have a custom kitchen layout or specific machinery query?
               </h4>
               <p className="text-xs text-slate-500 mt-0.5">
-                Our kitchen engineering team in Kerala is ready to assist you.
+                Our technical consultants in Kerala provide end-to-end guidance from sizing to setup.
               </p>
             </div>
             <Link
               href="/contact"
               className="whitespace-nowrap px-5 py-2.5 bg-slate-900 hover:bg-[#DE1D3A] text-white text-xs font-bold rounded-xl transition-colors duration-300 inline-flex items-center gap-1.5 shadow-sm"
             >
-              <span>Contact Us</span>
+              <span>Consult Our Team</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -920,47 +1022,66 @@ export default function RestaurantHotelLanding() {
       </section>
 
       {/* =========================================================================
-          SECTION 7: FINAL CTA
+          SECTION 7: FINAL CTA (Matches Home.jsx Operational Support Banner lines 1065-1108)
           ========================================================================= */}
-      <section className="py-24 sm:py-32 bg-gradient-to-br from-[#121824] via-[#0B0F19] to-[#121824] text-white relative overflow-hidden">
+      <section className="py-28 bg-gradient-to-br from-[#121824] via-[#0B0F19] to-[#121824] text-white relative overflow-hidden">
         <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#DE1D3A]/10 rounded-full blur-[100px] pointer-events-none" />
         <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-[#DE1D3A]/10 rounded-full blur-[100px] pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:4rem_4rem]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff01_1px,transparent_1px),linear-gradient(to_bottom,#ffffff01_1px,transparent_1px)] bg-[size:4rem_4rem]" />
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-3xl p-8 sm:p-12 md:p-16 shadow-2xl relative overflow-hidden space-y-6">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#DE1D3A]/15 border border-[#DE1D3A]/30 text-[#DE1D3A] text-xs font-bold uppercase tracking-widest rounded-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#DE1D3A] animate-pulse" />
-              Turnkey Hospitality Solutions
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white font-display tracking-tight leading-tight">
-              Planning Your Commercial Kitchen?
-            </h2>
-            <p className="text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto font-sans">
-              Find the right commercial kitchen equipment for your restaurant, hotel, bakery or cloud kitchen. Contact Cobolt Machineries for expert guidance and a customized quotation.
-            </p>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-3xl p-6 sm:p-10 md:p-16 text-center shadow-2xl relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-r from-[#DE1D3A]/5 to-transparent pointer-events-none" />
 
-            <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
-              <button
-                type="button"
-                onClick={() => scrollToSection('enquiry-form')}
-                className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-[#DE1D3A] to-[#B7152D] hover:from-[#B7152D] hover:to-[#DE1D3A] text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl shadow-lg shadow-[#DE1D3A]/25 hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Get a Free Quote</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <a
-                href="tel:+919061782023"
-                className="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/15 text-white border border-white/20 text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Phone className="w-4 h-4 text-[#DE1D3A]" />
-                <span>Call Now: +91 9061782023</span>
-              </a>
+            <div className="relative z-10 space-y-6 max-w-3xl mx-auto">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#DE1D3A]/10 border border-[#DE1D3A]/20 text-[#DE1D3A] text-xs font-bold uppercase tracking-widest rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#DE1D3A] animate-pulse" />
+                Operational Support
+              </span>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white font-display tracking-tight leading-tight">
+                Planning Your Commercial Kitchen?
+              </h2>
+              <p className="text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto font-sans">
+                Find the right commercial kitchen equipment for your restaurant, hotel, bakery or cloud kitchen. Contact Cobolt Machineries for expert guidance and a customized quotation.
+              </p>
+              <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('enquiry-form')}
+                  className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-[#DE1D3A] to-[#B7152D] hover:from-[#B7152D] hover:to-[#DE1D3A] text-white text-sm font-semibold rounded-xl shadow-lg shadow-[#DE1D3A]/20 hover:shadow-xl hover:shadow-[#DE1D3A]/30 hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center group cursor-pointer"
+                >
+                  <span>Get a Free Quote</span>
+                  <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
+                </button>
+                <a
+                  href="tel:+919061782023"
+                  className="w-full sm:w-auto px-8 py-4 bg-white/5 hover:bg-white/10 text-white text-sm font-semibold rounded-xl border border-white/10 hover:border-white/20 transition-all duration-300 flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95"
+                >
+                  <Phone className="w-4 h-4 text-[#DE1D3A]" />
+                  <span>Call Now: +91 9061782023</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* Floating WhatsApp Action Button matching Home.jsx lines 1110-1125 */}
+      <a
+        href="https://wa.me/919061782023"
+        target="_blank"
+        rel="noreferrer"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-gradient-to-r from-[#DE1D3A] to-[#FF6B81] shadow-2xl shadow-[#DE1D3A]/25 hover:from-[#DE1D3A] hover:to-[#F04A63] text-white rounded-full transition-all duration-300 flex items-center justify-center animate-pulse-glow hover:scale-105 active:scale-95"
+        aria-label="Chat on WhatsApp"
+      >
+        <svg
+          className="w-7 h-7 text-white fill-current"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M12.004 0C5.378 0 0 5.378 0 12.004c0 2.115.549 4.18 1.597 6.009L.057 24l6.163-1.619c1.77.962 3.766 1.468 5.78 1.468 6.626 0 12.004-5.378 12.004-12.004C24.004 5.378 18.626 0 12.004 0zm0 22.015c-1.804 0-3.578-.485-5.127-1.402l-.367-.218-3.805 1.002.998-3.662-.24-.383a9.96 9.96 0 01-1.528-5.348c0-5.518 4.49-10.008 10.008-10.008 5.518 0 10.008 4.49 10.008 10.008-.002 5.522-4.492 10.012-10.008 10.012zm5.496-7.502c-.302-.152-1.785-.881-2.062-.981-.277-.101-.48-.152-.68.152-.201.303-.781.982-.957 1.183-.176.201-.353.227-.655.076-1.205-.603-2.072-1.054-2.898-2.47-.197-.339.197-.315.565-1.05.06-.121.03-.227-.015-.328-.045-.101-.48-1.153-.658-1.58-.173-.418-.348-.362-.48-.369-.124-.007-.267-.008-.41-.008s-.376.054-.572.27c-.197.216-.75.733-.75 1.79s.767 2.08.874 2.222c.106.142 1.51 2.305 3.657 3.232.51.22.909.352 1.22.45.514.163.982.14 1.352.085.412-.061 1.785-.73 2.037-1.436.252-.705.252-1.312.176-1.437-.076-.126-.277-.202-.579-.354z" />
+        </svg>
+      </a>
     </PageWrapper>
   );
 }

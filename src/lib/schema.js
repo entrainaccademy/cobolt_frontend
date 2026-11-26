@@ -152,39 +152,12 @@ export const catalogItemListSchema = {
 // Blog Posts Data (from actual Blog.jsx)
 export const blogPosts = [
   {
-    slug: 'spindle-checks',
-    title: '5 Essential Checks for High-Speed Spindles',
-    date: '2026-06-12',
-    author: 'Ramanathan Iyer',
-    description: 'Spindle thermal drift and bearing failures are the primary causes of part tolerances issues. Learn how temperature management prevents downtime.',
-  },
-  {
-    slug: 'plc-integration',
-    title: 'Integrating PLC Data with Enterprise ERP Systems',
-    date: '2026-05-28',
-    author: 'Sarah Jenkins',
-    description: 'How manufacturing floors leverage automated Modbus/TCP relays to log parts count and predictive health checks directly into billing databases.',
-  },
-  {
-    slug: 'hydraulic-fluid-care',
-    title: 'Hydraulic Fluid Degradation: Causes and Prevention',
-    date: '2026-05-15',
-    author: 'Marcus Vance',
-    description: 'Understanding chemical oxidation, particulate contamination, and water emulsification in high-pressure hydraulic circuits.',
-  },
-  {
-    slug: 'custom-fabrication-standards',
-    title: 'Designing Machine Castings for Heavy Load Operations',
-    date: '2026-04-30',
-    author: 'Dr. Arjan Patel',
-    description: 'Analyzing gray cast iron vs welded structural steel frames using Finite Element Analysis (FEA) for vibrational dampening.',
-  },
-  {
-    slug: 'industry-predictive-ai',
-    title: 'The Rise of Edge AI in Predictive Machinery Diagnostics',
-    date: '2026-04-10',
-    author: 'Sarah Jenkins',
-    description: 'How micro-controllers mounted directly on motor housings run light neural networks to predict bearing failures 100 hours in advance.',
+    slug: 'commercial-kitchen-equipment-india-guide',
+    title: 'Commercial Kitchen Equipment in India: 2026 Complete Buying Guide',
+    date: '2026-01-15',
+    author: 'Cobolt Machineries Technical Team',
+    description:
+      'Complete guide to commercial kitchen equipment in India — types, price comparison, FSSAI/BIS compliance, budgeting and setup steps. Get expert guidance today.',
   },
 ];
 
@@ -194,8 +167,9 @@ export const blogIndexSchema = {
   '@type': 'Blog',
   '@id': `${SITE}/blog#blog`,
   url: `${SITE}/blog`,
-  name: 'Technical Journal & News | Cobolt Machineries',
-  description: 'Practical guides and deep-dives on CNC machinery maintenance, PLC integration, and heavy steel fabrication.',
+  name: 'Commercial Kitchen Equipment Guides & Technical Insights | Cobolt Machineries',
+  description:
+    'Complete guides to commercial kitchen equipment, price comparisons, FSSAI/BIS compliance, layout planning, and machinery fabrication from Cobolt Machineries.',
   publisher: { '@id': ORG_ID },
   blogPost: blogPosts.map((p) => ({
     '@type': 'BlogPosting',

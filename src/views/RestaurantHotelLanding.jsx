@@ -436,33 +436,18 @@ export default function RestaurantHotelLanding() {
           <div className="max-w-4xl space-y-6">
             {/* Main H1 - Two tone matching Home.jsx line 727 */}
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold leading-tight font-display tracking-tight">
-              <span className="text-white">Restaurant and Hotel Kitchen Equipment</span>{' '}
+              <span className="text-white/60">Restaurant and Hotel Kitchen Equipment</span>{' '}
               <span className="text-[#ec3d57] [text-shadow:_0_2px_12px_rgba(222,29,58,0.2)]">
                 Manufacturer &amp; Supplier in India
               </span>
             </h1>
 
             {/* Description matching Home.jsx paragraph style */}
-            <p className="text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed font-sans max-w-3xl font-normal">
+            <p className="text-sm sm:text-base md:text-lg text-slate-900 leading-relaxed font-sans max-w-3xl font-normal">
               Looking for reliable restaurant and hotel kitchen equipment? We manufacture and supply high-quality commercial kitchen equipment designed for restaurants, hotels, bakeries, and cloud kitchens.
             </p>
 
-            {/* Contextual links paragraph */}
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-2xl font-sans">
-              From high-efficiency{' '}
-              <Link href="/products/category/cooking-equipments" className="text-[#DE1D3A] hover:underline font-semibold">
-                commercial cooking equipment
-              </Link>{' '}
-              and heavy-duty{' '}
-              <Link href="/products/category/baking-equipments" className="text-[#DE1D3A] hover:underline font-semibold">
-                deck ovens
-              </Link>{' '}
-              to precision{' '}
-              <Link href="/products/category/stainless-steel-fabrications" className="text-[#DE1D3A] hover:underline font-semibold">
-                stainless steel kitchen fabrication
-              </Link>
-              , Cobolt delivers turnkey setups engineered to fit your floor layout, power supply, and daily customer volume.
-            </p>
+            
 
             {/* Clear Action Buttons matching Home.jsx lines 742-756 */}
             <div className="flex flex-wrap items-center gap-4 pt-4">
@@ -471,7 +456,7 @@ export default function RestaurantHotelLanding() {
                 onClick={() => scrollToSection('enquiry-form')}
                 className="px-5 py-2.5 sm:px-6 sm:py-3 bg-[#DE1D3A] hover:bg-[#B7152D] text-white text-sm font-semibold rounded-md shadow-lg shadow-[#DE1D3A]/30 hover:shadow-xl transition-all duration-300 flex items-center group font-sans cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
               >
-                <span>Get a Free Equipment Quote</span>
+                <span>Contact Us</span>
                 <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
 
@@ -480,7 +465,7 @@ export default function RestaurantHotelLanding() {
                 onClick={() => scrollToSection('equipment-categories')}
                 className="px-5 py-2.5 sm:px-6 sm:py-3 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold rounded-md border border-white/20 shadow-sm transition-all duration-300 font-sans hover:-translate-y-0.5 active:translate-y-0 flex items-center cursor-pointer"
               >
-                <span>Browse Equipment by Category</span>
+                <span>Explore Products</span>
                 <ChevronDown className="w-4 h-4 ml-2" />
               </button>
             </div>
@@ -884,7 +869,7 @@ export default function RestaurantHotelLanding() {
                   <a href="tel:+919061782023" className="text-[#DE1D3A] font-bold hover:underline">
                     +91 9061782023
                   </a>{' '}
-                  (Mon - Sat: 9:00 AM - 8:00 PM IST)
+                  (Mon - Sat: 9:00 AM - 7:00 PM IST)
                 </div>
               </form>
             )}

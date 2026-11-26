@@ -940,14 +940,6 @@ export default function AdminPage() {
                                 >
                                   View
                                 </button>
-                                <button
-                                  type="button"
-                                  onClick={() => handleDeleteInquiry(inq._id)}
-                                  title="Delete Inquiry"
-                                  className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
-                                >
-                                  <Trash2 className="w-4 h-4" />
-                                </button>
                               </div>
                             </td>
                           </tr>
@@ -2772,14 +2764,6 @@ function InquiryDetailModal({ inquiry, onClose, onUpdateStatus, onDelete }) {
                 Mark Contacted
               </button>
             )}
-            <button
-              type="button"
-              onClick={() => onDelete(inquiry._id)}
-              className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-xl border border-gray-200 transition-colors cursor-pointer"
-              title="Delete Inquiry"
-            >
-              <Trash2 className="w-4 h-4" />
-            </button>
           </div>
         </div>
       </div>

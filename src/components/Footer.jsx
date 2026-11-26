@@ -11,6 +11,7 @@ export default function Footer() {
   const quickLinks = [
     // { name: 'Home', path: '/' },
     { name: 'Products', path: '/#categories' },
+    { name: 'Restaurant & Hotel Kitchen Equipment', path: '/restaurant-hotel-kitchen-equipment-india' },
     { name: 'About Us', path: '/about' },
     { name: 'Services', path: '/services' },
     // { name: 'Blog', path: '/blog' },

@@ -337,12 +337,21 @@ export default function Navbar() {
               </Link>
             </div>
 
-            {/* Mobile Hamburger Button */}
-            <div className="flex md:hidden">
+            {/* Mobile Actions: Call Button + Hamburger */}
+            <div className="flex md:hidden items-center gap-2">
+              <a
+                href="tel:+919061782023"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#DE1D3A] hover:bg-[#c51831] text-white text-xs font-semibold shadow-md shadow-[#DE1D3A]/25 active:scale-95 transition-all duration-200"
+                aria-label="Call +91 9061782023"
+              >
+                <Phone className="w-3.5 h-3.5 fill-current" />
+                <span>Call Now</span>
+              </a>
+
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 type="button"
-                className="inline-flex items-center justify-center p-2.5 rounded-full text-slate-700 hover:text-[#DE1D3A] hover:bg-slate-100/80 focus:outline-none transition-all duration-200"
+                className="inline-flex items-center justify-center p-2 rounded-full text-slate-700 hover:text-[#DE1D3A] hover:bg-slate-100/80 focus:outline-none transition-all duration-200"
                 aria-label="Toggle navigation menu"
               >
                 {isMobileMenuOpen ? (
@@ -476,7 +485,7 @@ export default function Navbar() {
                 24/7 Hotline Support
               </span>
               <a
-                href="tel:9061782023"
+                href="tel:+919061782023"
                 className="block text-sm font-sora font-semibold tracking-wider text-slate-800 hover:text-[#DE1D3A] transition-colors duration-200"
               >
                 +91 9061782023
@@ -553,6 +562,15 @@ export default function Navbar() {
           </div>
         </div>
       </div>
+
+      {/* Floating Call Button for Mobile Screens (Fixed Bottom-Left) */}
+      <a
+        href="tel:+919061782023"
+        className="fixed bottom-6 left-6 z-50 md:hidden w-14 h-14 bg-gradient-to-r from-[#DE1D3A] to-[#B7152D] text-white rounded-full shadow-2xl shadow-[#DE1D3A]/35 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center animate-pulse-glow"
+        aria-label="Call +91 9061782023"
+      >
+        <Phone className="w-6 h-6 fill-current" />
+      </a>
     </div>
   );
 }

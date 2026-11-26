@@ -116,67 +116,54 @@ export default function Blog() {
   return (
     <PageWrapper>
       {/* Top Hero Section */}
-      <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-20 bg-[#0F172A] text-white overflow-hidden border-b border-slate-800">
-        {/* Background ambient lighting */}
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#DE1D3A]/20 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#DE1D3A]/10 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
+      <section className="relative pt-32 pb-16 bg-[#F8FAFC] border-b border-[#E5E7EB]/60 overflow-hidden">
+        {/* Subtle grid pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000003_1px,transparent_1px),linear-gradient(to_bottom,#00000003_1px,transparent_1px)] bg-[size:3rem_3rem]" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs text-slate-400 mb-6 font-sans">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <span className="text-slate-600">/</span>
-            <Link href="/blog" className="text-slate-300 hover:text-white transition-colors">Blog</Link>
-            <span className="text-slate-600">/</span>
-            <span className="text-slate-200 font-medium truncate max-w-xs sm:max-w-none">
-              Commercial Kitchen Equipment India Guide
-            </span>
-          </nav>
-
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left relative z-10">
           <div className="max-w-4xl space-y-6">
             {/* Badges */}
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#DE1D3A]/20 text-[#ff6b81] border border-[#DE1D3A]/30">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#DE1D3A]/10 text-[#DE1D3A] border border-[#DE1D3A]/20">
                 <Sparkles className="w-3.5 h-3.5" />
                 2026 Buying Guide
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800/90 text-slate-300 border border-slate-700">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white text-slate-700 border border-slate-200 shadow-sm">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                 FSSAI &amp; BIS Standards
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800/90 text-slate-300 border border-slate-700">
-                <DollarSign className="w-3.5 h-3.5 text-amber-400" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white text-slate-700 border border-slate-200 shadow-sm">
+                <DollarSign className="w-3.5 h-3.5 text-amber-600" />
                 India Price Breakdown
               </span>
             </div>
 
             {/* Single Semantic H1 */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight font-display tracking-tight text-white">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight font-display tracking-tight text-[#111827]">
               Commercial Kitchen Equipment in India:{' '}
-              <span className="text-[#ec3d57] [text-shadow:_0_2px_14px_rgba(222,29,58,0.25)]">
+              <span className="text-[#DE1D3A]">
                 2026 Complete Buying Guide
               </span>
             </h1>
 
             {/* Meta Information */}
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-400 pt-2 border-t border-slate-800/80">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500 pt-2 border-t border-slate-200">
               <div className="flex items-center gap-2">
                 <User className="w-4 h-4 text-[#DE1D3A]" />
-                <span className="text-slate-200 font-medium">Cobolt Technical Engineering Team</span>
+                <span className="text-slate-900 font-medium">Cobolt Technical Engineering Team</span>
               </div>
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-slate-500" />
+                <Calendar className="w-4 h-4 text-slate-400" />
                 <span>Updated for 2026</span>
               </div>
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-slate-500" />
+                <Clock className="w-4 h-4 text-slate-400" />
                 <span>18 min read</span>
               </div>
               <button
                 type="button"
                 onClick={copyPageUrl}
-                className="flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors cursor-pointer ml-auto"
+                className="flex items-center gap-1.5 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer ml-auto"
                 title="Copy Guide Link"
               >
                 <Share2 className="w-3.5 h-3.5" />
@@ -185,14 +172,14 @@ export default function Blog() {
             </div>
 
             {/* Introduction Lead Paragraphs */}
-            <div className="space-y-4 pt-4 text-base sm:text-lg text-slate-300 leading-relaxed font-sans">
+            <div className="space-y-4 pt-4 text-base sm:text-lg text-slate-700 leading-relaxed font-sans">
               <p>
-                <Link href="/" className="text-white font-semibold underline decoration-[#DE1D3A] underline-offset-4 hover:text-[#DE1D3A] transition-colors">
+                <Link href="/" className="text-slate-900 font-semibold underline decoration-[#DE1D3A] underline-offset-4 hover:text-[#DE1D3A] transition-colors">
                   Commercial kitchen equipment
                 </Link>{' '}
                 includes cooking appliances, refrigeration units, food preparation machines, and stainless steel workstations used in restaurants and professional kitchens. Choosing the right equipment depends on your menu, available space, power and gas supply, budget, and future business needs.
               </p>
-              <p className="text-slate-400 text-sm sm:text-base">
+              <p className="text-slate-600 text-sm sm:text-base">
                 This comprehensive guide explains the different types of commercial kitchen equipment, their uses, essential features, kitchen planning, maintenance, and important factors to consider before buying in India.
               </p>
             </div>
@@ -201,14 +188,14 @@ export default function Blog() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="#equipment-comparison-table"
-                className="px-5 py-2.5 bg-[#DE1D3A] hover:bg-[#B7152D] text-white text-xs sm:text-sm font-semibold rounded-md shadow-lg shadow-[#DE1D3A]/25 transition-all duration-200 flex items-center gap-2"
+                className="px-5 py-2.5 bg-[#DE1D3A] hover:bg-[#B7152D] text-white text-xs sm:text-sm font-semibold rounded-md shadow-lg shadow-[#DE1D3A]/20 hover:shadow-xl transition-all duration-200 flex items-center gap-2"
               >
                 <span>View Price Comparison Table</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
               <Link
                 href="/restaurant-hotel-kitchen-equipment-india"
-                className="px-5 py-2.5 bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white text-xs sm:text-sm font-semibold rounded-md border border-slate-700 transition-all duration-200"
+                className="px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-800 hover:text-slate-900 text-xs sm:text-sm font-semibold rounded-md border border-slate-200 shadow-sm transition-all duration-200"
               >
                 Hotel &amp; Restaurant Turnkey Setups
               </Link>

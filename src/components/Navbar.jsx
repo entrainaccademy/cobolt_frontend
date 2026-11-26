@@ -337,17 +337,8 @@ export default function Navbar() {
               </Link>
             </div>
 
-            {/* Mobile Actions: Call Button + Hamburger */}
-            <div className="flex md:hidden items-center gap-2">
-              <a
-                href="tel:+919061782023"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#DE1D3A] hover:bg-[#c51831] text-white text-xs font-semibold shadow-md shadow-[#DE1D3A]/25 active:scale-95 transition-all duration-200"
-                aria-label="Call +91 9061782023"
-              >
-                <Phone className="w-3.5 h-3.5 fill-current" />
-                <span>Call Now</span>
-              </a>
-
+            {/* Mobile Actions: Hamburger */}
+            <div className="flex md:hidden items-center">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 type="button"

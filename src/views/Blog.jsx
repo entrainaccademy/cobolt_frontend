@@ -32,6 +32,161 @@ import {
 } from 'lucide-react';
 import PageWrapper from '../components/PageWrapper';
 
+const buyingFactors = [
+  {
+    factor: 'Menu & Kitchen Needs',
+    check: 'Identify the dishes you prepare and the equipment required for each cooking process.',
+    why: 'Helps avoid buying unnecessary machines or missing essential equipment.',
+  },
+  {
+    factor: 'Capacity & Peak-Hour Output',
+    check: 'Check how many portions or batches the equipment can produce during your busiest hours.',
+    why: 'Prevents delays and reduces the risk of overloading equipment.',
+  },
+  {
+    factor: 'Space & Physical Fit',
+    check: 'Measure doorways, lifts, ceiling height, installation space, and required ventilation clearances.',
+    why: 'Ensures equipment can be delivered, installed, operated, and serviced safely.',
+  },
+  {
+    factor: 'Material & Build Quality',
+    check: 'Compare SS304 and SS202 stainless steel, sheet thickness, welding quality, and surface finishing.',
+    why: 'Helps assess durability, corrosion resistance, and suitability for the intended use.',
+  },
+  {
+    factor: 'Power, Gas & Water Requirements',
+    check: 'Confirm single-phase or three-phase electricity, voltage, gas type, water supply, and drainage needs.',
+    why: 'Prevents installation problems and ensures compatibility with available utilities.',
+  },
+  {
+    factor: 'Operating Costs',
+    check: 'Estimate electricity, gas, water, labour, servicing, and replacement-part expenses.',
+    why: "Helps calculate the equipment's long-term ownership cost beyond its purchase price.",
+  },
+  {
+    factor: 'Cleaning & Maintenance',
+    check: 'Look for accessible components, smooth surfaces, removable parts, and simple cleaning procedures.',
+    why: 'Reduces daily cleaning effort and supports food hygiene.',
+  },
+  {
+    factor: 'Warranty & After-Sales Support',
+    check: 'Confirm warranty coverage, installation assistance, service availability, and spare-part support.',
+    why: 'Helps reduce downtime when repairs or technical assistance are needed.',
+  },
+  {
+    factor: 'Supplier Credibility',
+    check: 'Check GST invoices, verified customer reviews, business registration details, and showroom or service addresses.',
+    why: 'Helps assess supplier reliability and provides documentation for future support.',
+  },
+];
+
+const comparisonItems = [
+  {
+    type: 'Commercial Gas Range',
+    capacity: '2–6 burners',
+    price: '₹15,000–₹1,50,000',
+    ssGrade: 'SS 202 / 304',
+    power: 'LPG / PNG',
+    bestFor: 'Restaurants, hotels, cloud kitchens',
+  },
+  {
+    type: 'Commercial Deep Fryer',
+    capacity: '6–30 L',
+    price: '₹12,000–₹1,20,000',
+    ssGrade: 'SS 202 / 304',
+    power: 'Gas / Electric',
+    bestFor: 'QSR, fast-food outlets',
+  },
+  {
+    type: 'Commercial Tandoor',
+    capacity: '1–2 cooking chambers',
+    price: '₹12,000–₹80,000',
+    ssGrade: 'SS 202 / 304 body',
+    power: 'Gas / Charcoal',
+    bestFor: 'Indian restaurants, hotels',
+  },
+  {
+    type: 'Combi Oven',
+    capacity: '6–20 GN trays',
+    price: '₹3,50,000–₹15,00,000',
+    ssGrade: 'SS 304',
+    power: 'Electric / Gas',
+    bestFor: 'Hotels, bakeries, large kitchens',
+  },
+  {
+    type: 'Commercial Refrigerator',
+    capacity: '300–1,400 L',
+    price: '₹25,000–₹1,80,000',
+    ssGrade: 'SS 202 / 304',
+    power: 'Electric',
+    bestFor: 'Restaurants, cafés, hotels',
+  },
+  {
+    type: 'Deep Freezer',
+    capacity: '200–600 L',
+    price: '₹18,000–₹1,00,000',
+    ssGrade: 'Model-dependent',
+    power: 'Electric',
+    bestFor: 'Restaurants, cloud kitchens',
+  },
+  {
+    type: 'Stainless Steel Prep Table',
+    capacity: '4–6 ft length',
+    price: '₹8,000–₹40,000',
+    ssGrade: 'SS 202 / 304',
+    power: 'Not required',
+    bestFor: 'All commercial kitchens',
+  },
+  {
+    type: 'Planetary Mixer',
+    capacity: '10–40 L',
+    price: '₹25,000–₹1,00,000',
+    ssGrade: 'SS 304 food-contact bowl',
+    power: 'Electric',
+    bestFor: 'Bakeries, cafés',
+  },
+  {
+    type: 'Dough Kneader',
+    capacity: '10–40 kg/batch',
+    price: '₹25,000–₹1,50,000',
+    ssGrade: 'SS 304 food-contact parts',
+    power: 'Electric',
+    bestFor: 'Bakeries, hotels',
+  },
+  {
+    type: 'Bain-Marie Counter',
+    capacity: '3–6 GN pans',
+    price: '₹12,000–₹50,000',
+    ssGrade: 'SS 202 / 304',
+    power: 'Gas / Electric',
+    bestFor: 'Hotels, canteens, buffets',
+  },
+  {
+    type: 'Stainless Steel Storage Rack',
+    capacity: '3–5 shelves',
+    price: '₹7,000–₹20,000',
+    ssGrade: 'SS 202 / 304',
+    power: 'Not required',
+    bestFor: 'All commercial kitchens',
+  },
+  {
+    type: 'Commercial Dishwasher',
+    capacity: '30–60 racks/hour',
+    price: '₹1,00,000–₹4,00,000',
+    ssGrade: 'SS 304',
+    power: 'Electric',
+    bestFor: 'Hotels, restaurants, canteens',
+  },
+  {
+    type: 'Commercial Exhaust Hood',
+    capacity: '6–12 ft length',
+    price: '₹15,000–₹1,00,000',
+    ssGrade: 'SS 202 / 304',
+    power: 'Electric fan (separate)',
+    bestFor: 'Restaurants, hotels, QSR',
+  },
+];
+
 export default function Blog() {
   const [mobileTocOpen, setMobileTocOpen] = useState(false);
   const [activeFaq, setActiveFaq] = useState(null);
@@ -394,7 +549,39 @@ export default function Blog() {
                 </p>
 
                 {/* Table 1: Buying Factor Checklist */}
-                <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
+                {/* Mobile View: Stacked Cards (No horizontal scroll) */}
+                <div className="md:hidden space-y-3">
+                  {buyingFactors.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="p-4 rounded-xl border border-slate-200 bg-white shadow-sm space-y-2.5 text-xs text-left"
+                    >
+                      <div className="flex items-center gap-2 pb-1.5 border-b border-slate-100">
+                        <span className="w-5 h-5 rounded-full bg-slate-900 text-white font-bold text-[10px] flex items-center justify-center shrink-0">
+                          {idx + 1}
+                        </span>
+                        <h4 className="font-bold text-slate-900 text-sm">{item.factor}</h4>
+                      </div>
+                      <div className="space-y-2">
+                        <div>
+                          <span className="font-semibold block text-[11px] uppercase tracking-wider text-slate-500 mb-0.5">
+                            What to Check
+                          </span>
+                          <p className="text-slate-700 leading-relaxed">{item.check}</p>
+                        </div>
+                        <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                          <span className="font-semibold block text-[11px] uppercase tracking-wider text-[#DE1D3A] mb-0.5">
+                            Why It Matters
+                          </span>
+                          <p className="text-slate-600 leading-relaxed">{item.why}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop/Tablet View: Full Table */}
+                <div className="hidden md:block overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
                   <table className="w-full text-left border-collapse text-xs sm:text-sm">
                     <thead>
                       <tr className="bg-slate-900 text-white font-semibold">
@@ -404,51 +591,13 @@ export default function Blog() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 text-slate-700">
-                      <tr className="hover:bg-slate-50">
-                        <td className="py-3 px-4 font-semibold text-slate-900">Menu &amp; Kitchen Needs</td>
-                        <td className="py-3 px-4">Identify the dishes you prepare and the equipment required for each cooking process.</td>
-                        <td className="py-3 px-4 text-slate-600">Helps avoid buying unnecessary machines or missing essential equipment.</td>
-                      </tr>
-                      <tr className="hover:bg-slate-50 bg-slate-50/50">
-                        <td className="py-3 px-4 font-semibold text-slate-900">Capacity &amp; Peak-Hour Output</td>
-                        <td className="py-3 px-4">Check how many portions or batches the equipment can produce during your busiest hours.</td>
-                        <td className="py-3 px-4 text-slate-600">Prevents delays and reduces the risk of overloading equipment.</td>
-                      </tr>
-                      <tr className="hover:bg-slate-50">
-                        <td className="py-3 px-4 font-semibold text-slate-900">Space &amp; Physical Fit</td>
-                        <td className="py-3 px-4">Measure doorways, lifts, ceiling height, installation space, and required ventilation clearances.</td>
-                        <td className="py-3 px-4 text-slate-600">Ensures equipment can be delivered, installed, operated, and serviced safely.</td>
-                      </tr>
-                      <tr className="hover:bg-slate-50 bg-slate-50/50">
-                        <td className="py-3 px-4 font-semibold text-slate-900">Material &amp; Build Quality</td>
-                        <td className="py-3 px-4">Compare SS304 and SS202 stainless steel, sheet thickness, welding quality, and surface finishing.</td>
-                        <td className="py-3 px-4 text-slate-600">Helps assess durability, corrosion resistance, and suitability for the intended use.</td>
-                      </tr>
-                      <tr className="hover:bg-slate-50">
-                        <td className="py-3 px-4 font-semibold text-slate-900">Power, Gas &amp; Water Requirements</td>
-                        <td className="py-3 px-4">Confirm single-phase or three-phase electricity, voltage, gas type, water supply, and drainage needs.</td>
-                        <td className="py-3 px-4 text-slate-600">Prevents installation problems and ensures compatibility with available utilities.</td>
-                      </tr>
-                      <tr className="hover:bg-slate-50 bg-slate-50/50">
-                        <td className="py-3 px-4 font-semibold text-slate-900">Operating Costs</td>
-                        <td className="py-3 px-4">Estimate electricity, gas, water, labour, servicing, and replacement-part expenses.</td>
-                        <td className="py-3 px-4 text-slate-600">Helps calculate the equipment&apos;s long-term ownership cost beyond its purchase price.</td>
-                      </tr>
-                      <tr className="hover:bg-slate-50">
-                        <td className="py-3 px-4 font-semibold text-slate-900">Cleaning &amp; Maintenance</td>
-                        <td className="py-3 px-4">Look for accessible components, smooth surfaces, removable parts, and simple cleaning procedures.</td>
-                        <td className="py-3 px-4 text-slate-600">Reduces daily cleaning effort and supports food hygiene.</td>
-                      </tr>
-                      <tr className="hover:bg-slate-50 bg-slate-50/50">
-                        <td className="py-3 px-4 font-semibold text-slate-900">Warranty &amp; After-Sales Support</td>
-                        <td className="py-3 px-4">Confirm warranty coverage, installation assistance, service availability, and spare-part support.</td>
-                        <td className="py-3 px-4 text-slate-600">Helps reduce downtime when repairs or technical assistance are needed.</td>
-                      </tr>
-                      <tr className="hover:bg-slate-50">
-                        <td className="py-3 px-4 font-semibold text-slate-900">Supplier Credibility</td>
-                        <td className="py-3 px-4">Check GST invoices, verified customer reviews, business registration details, and showroom or service addresses.</td>
-                        <td className="py-3 px-4 text-slate-600">Helps assess supplier reliability and provides documentation for future support.</td>
-                      </tr>
+                      {buyingFactors.map((item, idx) => (
+                        <tr key={idx} className={`hover:bg-slate-50 ${idx % 2 === 1 ? 'bg-slate-50/50' : ''}`}>
+                          <td className="py-3 px-4 font-semibold text-slate-900">{item.factor}</td>
+                          <td className="py-3 px-4">{item.check}</td>
+                          <td className="py-3 px-4 text-slate-600">{item.why}</td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>
@@ -941,7 +1090,41 @@ export default function Blog() {
                   </h3>
 
                   {/* Table 2: 13 Items Comparison */}
-                  <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
+                  {/* Mobile View: Stacked Cards (No horizontal scroll) */}
+                  <div className="md:hidden space-y-3">
+                    {comparisonItems.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className="p-4 rounded-xl border border-slate-200 bg-white shadow-sm space-y-2 text-xs text-left"
+                      >
+                        <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
+                          <h4 className="font-bold text-slate-900 text-sm">{item.type}</h4>
+                          <span className="font-bold text-[#DE1D3A] text-xs shrink-0">{item.price}</span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 text-slate-700 pt-1">
+                          <div>
+                            <span className="text-[10px] uppercase font-semibold text-slate-400 block">Capacity</span>
+                            <span className="font-medium text-slate-900">{item.capacity}</span>
+                          </div>
+                          <div>
+                            <span className="text-[10px] uppercase font-semibold text-slate-400 block">SS Grade</span>
+                            <span className="font-medium text-slate-900">{item.ssGrade}</span>
+                          </div>
+                          <div>
+                            <span className="text-[10px] uppercase font-semibold text-slate-400 block">Power</span>
+                            <span className="font-medium text-slate-900">{item.power}</span>
+                          </div>
+                          <div>
+                            <span className="text-[10px] uppercase font-semibold text-slate-400 block">Best For</span>
+                            <span className="font-medium text-slate-900">{item.bestFor}</span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Desktop/Tablet View: Full Table */}
+                  <div className="hidden md:block overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
                     <table className="w-full text-left border-collapse text-xs sm:text-sm">
                       <thead>
                         <tr className="bg-slate-900 text-white font-semibold">
@@ -954,110 +1137,16 @@ export default function Blog() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 text-slate-700">
-                        <tr className="hover:bg-slate-50">
-                          <td className="py-3 px-3.5 font-bold text-slate-900">Commercial Gas Range</td>
-                          <td className="py-3 px-3.5">2–6 burners</td>
-                          <td className="py-3 px-3.5 font-semibold text-[#DE1D3A]">₹15,000–₹1,50,000</td>
-                          <td className="py-3 px-3.5">SS 202 / 304</td>
-                          <td className="py-3 px-3.5">LPG / PNG</td>
-                          <td className="py-3 px-3.5">Restaurants, hotels, cloud kitchens</td>
-                        </tr>
-                        <tr className="hover:bg-slate-50 bg-slate-50/50">
-                          <td className="py-3 px-3.5 font-bold text-slate-900">Commercial Deep Fryer</td>
-                          <td className="py-3 px-3.5">6–30 L</td>
-                          <td className="py-3 px-3.5 font-semibold text-[#DE1D3A]">₹12,000–₹1,20,000</td>
-                          <td className="py-3 px-3.5">SS 202 / 304</td>
-                          <td className="py-3 px-3.5">Gas / Electric</td>
-                          <td className="py-3 px-3.5">QSR, fast-food outlets</td>
-                        </tr>
-                        <tr className="hover:bg-slate-50">
-                          <td className="py-3 px-3.5 font-bold text-slate-900">Commercial Tandoor</td>
-                          <td className="py-3 px-3.5">1–2 cooking chambers</td>
-                          <td className="py-3 px-3.5 font-semibold text-[#DE1D3A]">₹12,000–₹80,000</td>
-                          <td className="py-3 px-3.5">SS 202 / 304 body</td>
-                          <td className="py-3 px-3.5">Gas / Charcoal</td>
-                          <td className="py-3 px-3.5">Indian restaurants, hotels</td>
-                        </tr>
-                        <tr className="hover:bg-slate-50 bg-slate-50/50">
-                          <td className="py-3 px-3.5 font-bold text-slate-900">Combi Oven</td>
-                          <td className="py-3 px-3.5">6–20 GN trays</td>
-                          <td className="py-3 px-3.5 font-semibold text-[#DE1D3A]">₹3,50,000–₹15,00,000</td>
-                          <td className="py-3 px-3.5">SS 304</td>
-                          <td className="py-3 px-3.5">Electric / Gas</td>
-                          <td className="py-3 px-3.5">Hotels, bakeries, large kitchens</td>
-                        </tr>
-                        <tr className="hover:bg-slate-50">
-                          <td className="py-3 px-3.5 font-bold text-slate-900">Commercial Refrigerator</td>
-                          <td className="py-3 px-3.5">300–1,400 L</td>
-                          <td className="py-3 px-3.5 font-semibold text-[#DE1D3A]">₹25,000–₹1,80,000</td>
-                          <td className="py-3 px-3.5">SS 202 / 304</td>
-                          <td className="py-3 px-3.5">Electric</td>
-                          <td className="py-3 px-3.5">Restaurants, cafés, hotels</td>
-                        </tr>
-                        <tr className="hover:bg-slate-50 bg-slate-50/50">
-                          <td className="py-3 px-3.5 font-bold text-slate-900">Deep Freezer</td>
-                          <td className="py-3 px-3.5">200–600 L</td>
-                          <td className="py-3 px-3.5 font-semibold text-[#DE1D3A]">₹18,000–₹1,00,000</td>
-                          <td className="py-3 px-3.5">Model-dependent</td>
-                          <td className="py-3 px-3.5">Electric</td>
-                          <td className="py-3 px-3.5">Restaurants, cloud kitchens</td>
-                        </tr>
-                        <tr className="hover:bg-slate-50">
-                          <td className="py-3 px-3.5 font-bold text-slate-900">Stainless Steel Prep Table</td>
-                          <td className="py-3 px-3.5">4–6 ft length</td>
-                          <td className="py-3 px-3.5 font-semibold text-[#DE1D3A]">₹8,000–₹40,000</td>
-                          <td className="py-3 px-3.5">SS 202 / 304</td>
-                          <td className="py-3 px-3.5">Not required</td>
-                          <td className="py-3 px-3.5">All commercial kitchens</td>
-                        </tr>
-                        <tr className="hover:bg-slate-50 bg-slate-50/50">
-                          <td className="py-3 px-3.5 font-bold text-slate-900">Planetary Mixer</td>
-                          <td className="py-3 px-3.5">10–40 L</td>
-                          <td className="py-3 px-3.5 font-semibold text-[#DE1D3A]">₹25,000–₹1,00,000</td>
-                          <td className="py-3 px-3.5">SS 304 food-contact bowl</td>
-                          <td className="py-3 px-3.5">Electric</td>
-                          <td className="py-3 px-3.5">Bakeries, cafés</td>
-                        </tr>
-                        <tr className="hover:bg-slate-50">
-                          <td className="py-3 px-3.5 font-bold text-slate-900">Dough Kneader</td>
-                          <td className="py-3 px-3.5">10–40 kg/batch</td>
-                          <td className="py-3 px-3.5 font-semibold text-[#DE1D3A]">₹25,000–₹1,50,000</td>
-                          <td className="py-3 px-3.5">SS 304 food-contact parts</td>
-                          <td className="py-3 px-3.5">Electric</td>
-                          <td className="py-3 px-3.5">Bakeries, hotels</td>
-                        </tr>
-                        <tr className="hover:bg-slate-50 bg-slate-50/50">
-                          <td className="py-3 px-3.5 font-bold text-slate-900">Bain-Marie Counter</td>
-                          <td className="py-3 px-3.5">3–6 GN pans</td>
-                          <td className="py-3 px-3.5 font-semibold text-[#DE1D3A]">₹12,000–₹50,000</td>
-                          <td className="py-3 px-3.5">SS 202 / 304</td>
-                          <td className="py-3 px-3.5">Gas / Electric</td>
-                          <td className="py-3 px-3.5">Hotels, canteens, buffets</td>
-                        </tr>
-                        <tr className="hover:bg-slate-50">
-                          <td className="py-3 px-3.5 font-bold text-slate-900">Stainless Steel Storage Rack</td>
-                          <td className="py-3 px-3.5">3–5 shelves</td>
-                          <td className="py-3 px-3.5 font-semibold text-[#DE1D3A]">₹7,000–₹20,000</td>
-                          <td className="py-3 px-3.5">SS 202 / 304</td>
-                          <td className="py-3 px-3.5">Not required</td>
-                          <td className="py-3 px-3.5">All commercial kitchens</td>
-                        </tr>
-                        <tr className="hover:bg-slate-50 bg-slate-50/50">
-                          <td className="py-3 px-3.5 font-bold text-slate-900">Commercial Dishwasher</td>
-                          <td className="py-3 px-3.5">30–60 racks/hour</td>
-                          <td className="py-3 px-3.5 font-semibold text-[#DE1D3A]">₹1,00,000–₹4,00,000</td>
-                          <td className="py-3 px-3.5">SS 304</td>
-                          <td className="py-3 px-3.5">Electric</td>
-                          <td className="py-3 px-3.5">Hotels, restaurants, canteens</td>
-                        </tr>
-                        <tr className="hover:bg-slate-50">
-                          <td className="py-3 px-3.5 font-bold text-slate-900">Commercial Exhaust Hood</td>
-                          <td className="py-3 px-3.5">6–12 ft length</td>
-                          <td className="py-3 px-3.5 font-semibold text-[#DE1D3A]">₹15,000–₹1,00,000</td>
-                          <td className="py-3 px-3.5">SS 202 / 304</td>
-                          <td className="py-3 px-3.5">Electric fan (separate)</td>
-                          <td className="py-3 px-3.5">Restaurants, hotels, QSR</td>
-                        </tr>
+                        {comparisonItems.map((item, idx) => (
+                          <tr key={idx} className={`hover:bg-slate-50 ${idx % 2 === 1 ? 'bg-slate-50/50' : ''}`}>
+                            <td className="py-3 px-3.5 font-bold text-slate-900">{item.type}</td>
+                            <td className="py-3 px-3.5">{item.capacity}</td>
+                            <td className="py-3 px-3.5 font-semibold text-[#DE1D3A]">{item.price}</td>
+                            <td className="py-3 px-3.5">{item.ssGrade}</td>
+                            <td className="py-3 px-3.5">{item.power}</td>
+                            <td className="py-3 px-3.5">{item.bestFor}</td>
+                          </tr>
+                        ))}
                       </tbody>
                     </table>
                   </div>

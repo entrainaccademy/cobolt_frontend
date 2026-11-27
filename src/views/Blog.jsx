@@ -277,21 +277,7 @@ export default function Blog() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left relative z-10">
           <div className="max-w-4xl space-y-6">
-            {/* Badges (Desktop/Tablet only, hidden on mobile) */}
-            <div className="hidden sm:flex flex-wrap items-center gap-4 sm:gap-5 text-xs">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#DE1D3A]">
-                <Sparkles className="w-3.5 h-3.5" />
-                2026 Buying Guide
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-medium text-slate-600">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                FSSAI &amp; BIS Standards
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-medium text-slate-600">
-                <DollarSign className="w-3.5 h-3.5 text-amber-600" />
-                India Price Breakdown
-              </span>
-            </div>
+            
 
             {/* Single Semantic H1 */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight font-display tracking-tight text-[#111827]">

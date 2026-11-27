@@ -62,7 +62,7 @@ export default function About() {
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-[#E5E7EB]">
                 <div>
-                  <h4 className="font-display font-bold text-3xl text-[#DE1D3A]"> </h4>
+                  <h4 className="font-display font-bold text-3xl text-[#DE1D3A]">2020</h4>
                   <p className="text-[#6B7280] text-xs mt-1 font-semibold uppercase tracking-wider">Inception Year</p>
                 </div>
                 <div>

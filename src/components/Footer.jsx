@@ -237,7 +237,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="font-medium text-slate-700 hover:text-[#DE1D3A] transition-colors duration-200 underline decoration-slate-300 hover:decoration-[#DE1D3A] underline-offset-2"
               >
-                Entrain Growth Partners
+              click me
               </a>
             </p>
           </div>

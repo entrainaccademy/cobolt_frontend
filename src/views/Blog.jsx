@@ -425,28 +425,7 @@ export default function Blog() {
                 </nav>
 
                 {/* Consultation Card */}
-                <div className="mt-6 pt-5 border-t border-slate-200 text-left">
-                  <div className="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-xl p-4 shadow">
-                    <p className="text-xs uppercase tracking-wider text-[#ff6b81] font-bold">Direct Assistance</p>
-                    <p className="text-sm font-semibold text-white mt-1">Need a custom equipment quote?</p>
-                    <p className="text-xs text-slate-300 mt-1">Speak directly with our kitchen engineers.</p>
-                    <div className="mt-3 flex flex-col gap-2">
-                      <a
-                        href="tel:+919061782023"
-                        className="flex items-center justify-center gap-2 bg-[#DE1D3A] hover:bg-[#B7152D] text-white text-xs font-semibold py-2 px-3 rounded-lg transition-colors"
-                      >
-                        <Phone className="w-3.5 h-3.5" />
-                        <span>+91 9061782023</span>
-                      </a>
-                      <Link
-                        href="/contact"
-                        className="flex items-center justify-center gap-2 bg-slate-700/80 hover:bg-slate-700 text-slate-200 text-xs font-medium py-1.5 px-3 rounded-lg transition-colors"
-                      >
-                        <span>Request Custom Layout</span>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
+                
               </div>
             </aside>
 
@@ -638,7 +617,7 @@ export default function Blog() {
                 <div className="space-y-4 p-5 rounded-xl border border-slate-200 bg-white shadow-sm">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                      <Flame className="w-5 h-5 text-[#DE1D3A]" />
+                      {/* <Flame className="w-5 h-5 text-[#DE1D3A]" /> */}
                       Cooking Equipment (ranges, tandoors, fryers, griddles, combi ovens, bain-marie)
                     </h3>
                     <Link
@@ -683,7 +662,7 @@ export default function Blog() {
                 <div className="space-y-4 p-5 rounded-xl border border-slate-200 bg-white shadow-sm">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                      <Snowflake className="w-5 h-5 text-sky-600" />
+                  
                       Refrigeration &amp; Cold Storage
                     </h3>
                     <Link
@@ -728,7 +707,7 @@ export default function Blog() {
                 <div className="space-y-4 p-5 rounded-xl border border-slate-200 bg-white shadow-sm">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                      <ChefHat className="w-5 h-5 text-amber-600" />
+                      {/* <ChefHat className="w-5 h-5 text-amber-600" /> */}
                       Food Preparation Equipment
                     </h3>
                     <Link
@@ -736,7 +715,7 @@ export default function Blog() {
                       className="text-xs font-semibold text-[#DE1D3A] hover:underline flex items-center gap-1"
                     >
                       <span>Explore Prep Machines</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                     
                     </Link>
                   </div>
                   <p className="text-sm text-slate-700">
@@ -769,7 +748,7 @@ export default function Blog() {
                 <div className="space-y-4 p-5 rounded-xl border border-slate-200 bg-white shadow-sm">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                      <Layers className="w-5 h-5 text-indigo-600" />
+                      {/* <Layers className="w-5 h-5 text-indigo-600" /> */}
                       Storage Racks, Shelving &amp; Trolleys
                     </h3>
                     <Link
@@ -777,7 +756,7 @@ export default function Blog() {
                       className="text-xs font-semibold text-[#DE1D3A] hover:underline flex items-center gap-1"
                     >
                       <span>Explore SS Fabrication</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                     
                     </Link>
                   </div>
                   <p className="text-sm text-slate-700">
@@ -810,7 +789,7 @@ export default function Blog() {
                 {/* Zone 5: Serving & Display Counters */}
                 <div className="space-y-4 p-5 rounded-xl border border-slate-200 bg-white shadow-sm">
                   <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <Utensils className="w-5 h-5 text-rose-600" />
+                    
                     Serving &amp; Display Counters
                   </h3>
                   <p className="text-sm text-slate-700">
@@ -839,7 +818,7 @@ export default function Blog() {
                 {/* Zone 6: Dishwashing & Sanitation Equipment */}
                 <div className="space-y-4 p-5 rounded-xl border border-slate-200 bg-white shadow-sm">
                   <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <Sparkles className="w-5 h-5 text-teal-600" />
+                    {/* <Sparkles className="w-5 h-5 text-teal-600" /> */}
                     Dishwashing &amp; Sanitation Equipment
                   </h3>
                   <p className="text-sm text-slate-700">
@@ -876,7 +855,7 @@ export default function Blog() {
                 {/* Zone 7: Ventilation & Safety Equipment */}
                 <div className="space-y-4 p-5 rounded-xl border border-slate-200 bg-white shadow-sm">
                   <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <ShieldCheck className="w-5 h-5 text-red-600" />
+                    {/* <ShieldCheck className="w-5 h-5 text-red-600" /> */}
                     Ventilation &amp; Safety Equipment
                   </h3>
                   <p className="text-sm text-slate-700">
@@ -913,7 +892,7 @@ export default function Blog() {
                 {/* Zone 8: Smallwares & Essential Utensils */}
                 <div className="space-y-4 p-5 rounded-xl border border-slate-200 bg-white shadow-sm">
                   <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <Utensils className="w-5 h-5 text-slate-600" />
+                    {/* <Utensils className="w-5 h-5 text-slate-600" /> */}
                     Smallwares &amp; Essential Utensils
                   </h3>
                   <p className="text-sm text-slate-700">
@@ -1448,7 +1427,7 @@ export default function Blog() {
                 <div className="p-5 rounded-xl border border-slate-200 bg-white shadow-sm space-y-3">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                      <FileText className="w-5 h-5 text-blue-600" />
+                      {/* <FileText className="w-5 h-5 text-blue-600" /> */}
                       BIS / ISI Certification for Commercial Kitchen Equipment
                     </h3>
                     <a
@@ -1479,7 +1458,7 @@ export default function Blog() {
                 {/* Fire Safety & Municipal Requirements */}
                 <div className="p-5 rounded-xl border border-slate-200 bg-white shadow-sm space-y-3">
                   <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <Flame className="w-5 h-5 text-red-600" />
+                    {/* <Flame className="w-5 h-5 text-red-600" /> */}
                     Fire Safety and Local Municipal Requirements
                   </h3>
                   <p className="text-sm text-slate-700">

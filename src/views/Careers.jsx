@@ -64,7 +64,7 @@ export default function Careers() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-4">
-          
+           
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A] font-display tracking-tight">
               Careers at <span className="text-[#DE1D3A]">Cobolt Machineries</span>
             </h1>
@@ -139,9 +139,7 @@ export default function Careers() {
                 <div className="p-6 sm:p-8 space-y-5 bg-gradient-to-b from-slate-50/50 to-white">
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                     <div className="space-y-1.5">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-red-50 text-[#DE1D3A] border border-red-200/60">
-                        Accounts &amp; Finance
-                      </span>
+                      
                       <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] font-display tracking-tight">
                         Senior Accountant
                       </h2>
@@ -287,9 +285,7 @@ export default function Careers() {
                 <div className="p-6 sm:p-8 space-y-5 bg-gradient-to-b from-slate-50/50 to-white">
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                     <div className="space-y-1.5">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200/60">
-                        Sales &amp; Business Development
-                      </span>
+                   
                       <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] font-display tracking-tight">
                         Billing &amp; Sales Executive
                       </h2>

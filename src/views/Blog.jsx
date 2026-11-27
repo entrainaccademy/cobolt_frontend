@@ -653,12 +653,13 @@ export default function Blog() {
                     Commercial cooking equipment is essential for preparing food efficiently and consistently. The right equipment depends on the restaurant&apos;s menu, cooking methods, and daily production requirements.
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                    <div className="relative h-44 rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+                    <div className="relative h-48 sm:h-56 rounded-lg overflow-hidden border border-slate-200 bg-white shadow-sm flex items-center justify-center">
                       <Image
-                        src="/category/cooking.png"
-                        alt="Commercial Cooking Equipment and Gas Ranges manufactured by Cobolt Machineries India"
+                        src="/category/baking.png"
+                        alt="Commercial Baking Equipment and Deck Ovens manufactured by Cobolt Machineries India"
                         fill
-                        className="object-cover"
+                        className="object-contain p-2"
+                        sizes="(max-width: 768px) 100vw, 50vw"
                       />
                     </div>
                     <div className="space-y-1.5 text-xs sm:text-sm text-slate-700">
@@ -742,12 +743,13 @@ export default function Blog() {
                     Commercial food preparation equipment helps kitchen staff complete cutting, mixing, kneading, and ingredient preparation tasks efficiently. These machines reduce manual work and improve consistency during food production.
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                    <div className="relative h-44 rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+                    <div className="relative h-48 sm:h-56 rounded-lg overflow-hidden border border-slate-200 bg-white shadow-sm flex items-center justify-center">
                       <Image
                         src="/category/food.png"
                         alt="Commercial Food Preparation Machines and Mixers manufactured by Cobolt Machineries"
                         fill
-                        className="object-cover"
+                        className="object-contain p-2"
+                        sizes="(max-width: 768px) 100vw, 50vw"
                       />
                     </div>
                     <div className="space-y-1.5 text-xs sm:text-sm text-slate-700">

@@ -652,13 +652,13 @@ export default function Blog() {
                   <p className="text-sm text-slate-700">
                     Commercial cooking equipment is essential for preparing food efficiently and consistently. The right equipment depends on the restaurant&apos;s menu, cooking methods, and daily production requirements.
                   </p>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                    <div className="relative h-48 sm:h-56 rounded-lg overflow-hidden border border-slate-200 bg-white shadow-sm flex items-center justify-center">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 items-center">
+                    <div className="relative min-h-[240px] sm:min-h-[280px] h-full w-full rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm flex items-center justify-center">
                       <Image
                         src="/category/baking.png"
                         alt="Commercial Baking Equipment and Deck Ovens manufactured by Cobolt Machineries India"
                         fill
-                        className="object-contain p-2"
+                        className="object-contain p-3"
                         sizes="(max-width: 768px) 100vw, 50vw"
                       />
                     </div>
@@ -742,13 +742,13 @@ export default function Blog() {
                   <p className="text-sm text-slate-700">
                     Commercial food preparation equipment helps kitchen staff complete cutting, mixing, kneading, and ingredient preparation tasks efficiently. These machines reduce manual work and improve consistency during food production.
                   </p>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                    <div className="relative h-48 sm:h-56 rounded-lg overflow-hidden border border-slate-200 bg-white shadow-sm flex items-center justify-center">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 items-center">
+                    <div className="relative min-h-[240px] sm:min-h-[280px] h-full w-full rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm flex items-center justify-center">
                       <Image
                         src="/category/food.png"
                         alt="Commercial Food Preparation Machines and Mixers manufactured by Cobolt Machineries"
                         fill
-                        className="object-contain p-2"
+                        className="object-contain p-3"
                         sizes="(max-width: 768px) 100vw, 50vw"
                       />
                     </div>

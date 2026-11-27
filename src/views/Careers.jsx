@@ -10,7 +10,8 @@ import {
   X,
   Send,
   ArrowRight,
-  AlertCircle
+  AlertCircle,
+  Mail
 } from 'lucide-react';
 import PageWrapper from '../components/PageWrapper';
 import { submitCareerApplicationApi } from '../lib/api';
@@ -105,14 +106,12 @@ export default function Careers() {
   const [submittedRefCode, setSubmittedRefCode] = useState(null);
   const [submitError, setSubmitError] = useState('');
 
-  const handleApplyForRole = (roleTitle) => {
-    setFormData((prev) => ({
-      ...prev,
-      targetPosition: roleTitle
-    }));
-    if (formRef.current) {
-      formRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  const handleApplyForRole = (roleTitle = 'Sales Executive') => {
+    const subject = encodeURIComponent(`Job Application - ${roleTitle}`);
+    const body = encodeURIComponent(
+      `Hello Cobolt Machineries HR Team,\n\nI am applying for the ${roleTitle} position at Cobolt Machineries.\n\nPlease find my resume attached.\n\nFull Name: \nPhone: \nLocation: \nTotal Years of Experience: \n\nThank you,`
+    );
+    window.location.href = `mailto:hr@entraineduhub.com?subject=${subject}&body=${body}`;
   };
 
   const handleFileChange = (e) => {
@@ -218,14 +217,14 @@ export default function Careers() {
                 </div>
 
                 <div className="flex-shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => handleApplyForRole('Sales Executive')}
+                  <a
+                    href="mailto:hr@entraineduhub.com?subject=Job%20Application%20-%20Sales%20Executive&body=Hello%20Cobolt%20Machineries%20HR%20Team%2C%0A%0AI%20am%20applying%20for%20the%20Sales%20Executive%20position%20at%20Cobolt%20Machineries.%0A%0APlease%20find%20my%20resume%20attached.%0A%0AFull%20Name%3A%20%0APhone%3A%20%0ALocation%3A%20%0ATotal%20Years%20of%20Experience%3A%20%0A%0AThank%20you%2C"
                     className="w-full sm:w-auto px-7 py-3 rounded-xl bg-[#DE1D3A] hover:bg-[#c51831] text-white font-poppins font-bold text-xs uppercase tracking-wider shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>Apply for this Role</span>
+                    <Mail className="w-4 h-4" />
+                    <span>Apply via Email</span>
                     <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </a>
                 </div>
               </div>
 
@@ -328,14 +327,14 @@ export default function Careers() {
               <span className="text-xs sm:text-sm text-slate-600 font-sans text-center sm:text-left">
                 Location: <strong className="text-slate-900">Manjeri / Vemboor</strong> (Office-Based, No Field Sales)
               </span>
-              <button
-                type="button"
-                onClick={() => handleApplyForRole('Sales Executive')}
+              <a
+                href="mailto:hr@entraineduhub.com?subject=Job%20Application%20-%20Sales%20Executive&body=Hello%20Cobolt%20Machineries%20HR%20Team%2C%0A%0AI%20am%20applying%20for%20the%20Sales%20Executive%20position%20at%20Cobolt%20Machineries.%0A%0APlease%20find%20my%20resume%20attached.%0A%0AFull%20Name%3A%20%0APhone%3A%20%0ALocation%3A%20%0ATotal%20Years%20of%20Experience%3A%20%0A%0AThank%20you%2C"
                 className="w-full sm:w-auto px-7 py-3 rounded-xl bg-[#DE1D3A] hover:bg-[#c51831] text-white font-poppins font-bold text-xs uppercase tracking-wider shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Apply for this Role</span>
+                <Mail className="w-4 h-4" />
+                <span>Apply via Email</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
 
           </div>
@@ -358,7 +357,14 @@ export default function Careers() {
               Submit Your Job Application
             </h2>
             <p className="text-[#64748B] text-sm sm:text-base">
-              Send your profile directly to our talent acquisition team. We assess applications on merit, skills, and cultural alignment.
+              Send your profile directly to our talent acquisition team at{' '}
+              <a
+                href="mailto:hr@entraineduhub.com?subject=Job%20Application%20-%20Cobolt%20Machineries"
+                className="text-[#DE1D3A] font-semibold hover:underline"
+              >
+                hr@entraineduhub.com
+              </a>
+              . We assess applications on merit, skills, and cultural alignment.
             </p>
           </div>
 
@@ -754,10 +760,10 @@ export default function Careers() {
             <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
               Send your profile to our talent recruitment inbox directly at{' '}
               <a
-                href="mailto:infocobolt123@gmail.com?subject=General%20Careers%20Application"
+                href="mailto:hr@entraineduhub.com?subject=General%20Careers%20Application"
                 className="text-[#DE1D3A] font-semibold hover:underline"
               >
-                infocobolt123@gmail.com
+                hr@entraineduhub.com
               </a>{' '}
               and mention your core specialization.
             </p>

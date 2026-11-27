@@ -278,16 +278,16 @@ export default function Blog() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left relative z-10">
           <div className="max-w-4xl space-y-6">
             {/* Badges (Desktop/Tablet only, hidden on mobile) */}
-            <div className="hidden sm:flex flex-wrap items-center gap-2 sm:gap-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#DE1D3A]/10 text-[#DE1D3A] border border-[#DE1D3A]/20">
+            <div className="hidden sm:flex flex-wrap items-center gap-4 sm:gap-5 text-xs">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#DE1D3A]">
                 <Sparkles className="w-3.5 h-3.5" />
                 2026 Buying Guide
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white text-slate-700 border border-slate-200 shadow-sm">
+              <span className="inline-flex items-center gap-1.5 font-medium text-slate-600">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                 FSSAI &amp; BIS Standards
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white text-slate-700 border border-slate-200 shadow-sm">
+              <span className="inline-flex items-center gap-1.5 font-medium text-slate-600">
                 <DollarSign className="w-3.5 h-3.5 text-amber-600" />
                 India Price Breakdown
               </span>

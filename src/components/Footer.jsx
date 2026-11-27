@@ -224,9 +224,23 @@ export default function Footer() {
       {/* Bottom Copyright */}
       <div className="bg-slate-100/50 py-6 border-t border-slate-200/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-text-light text-xs text-center md:text-left">
-            &copy; {new Date().getFullYear()} Cobolt Machineries Private Limited. All rights reserved.
-          </p>
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-text-light text-xs text-center md:text-left">
+            <p>
+              &copy; {new Date().getFullYear()} Cobolt Machineries Private Limited. All rights reserved.
+            </p>
+            <span className="hidden sm:inline text-slate-300">|</span>
+            <p>
+              Developed by{' '}
+              <a
+                href="https://www.entraingrowthpartners.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-slate-700 hover:text-[#DE1D3A] transition-colors duration-200 underline decoration-slate-300 hover:decoration-[#DE1D3A] underline-offset-2"
+              >
+                Entrain Growth Partners
+              </a>
+            </p>
+          </div>
           <div className="flex flex-wrap gap-4 sm:gap-6 text-xs text-text-light justify-center md:justify-end">
             <Link href="/privacy-policy" className="hover:text-[#DE1D3A] transition-colors duration-200">Privacy Policy</Link>
             <Link href="/terms-of-service" className="hover:text-[#DE1D3A] transition-colors duration-200">Terms of Service</Link>

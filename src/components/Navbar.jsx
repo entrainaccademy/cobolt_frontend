@@ -559,7 +559,7 @@ export default function Navbar() {
         {/* Call Button */}
         <a
           href="tel:+919061782023"
-          className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-r from-[#DE1D3A] to-[#B7152D] text-white rounded-full shadow-2xl shadow-[#DE1D3A]/35 hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center animate-pulse-glow"
+          className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-r from-[#DE1D3A] to-[#B7152D] text-white rounded-full shadow-2xl shadow-[#DE1D3A]/35 hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center"
           aria-label="Call +91 9061782023"
           title="Call Us"
         >

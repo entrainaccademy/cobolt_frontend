@@ -129,7 +129,7 @@ const blogFaqSchema = {
   ],
 };
 
-export default function LongSlugBlogPage() {
+export default function CommercialKitchenEquipmentGuidePage() {
   return (
     <>
       <JsonLd data={blogArticleSchema} />

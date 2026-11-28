@@ -184,7 +184,7 @@ const comparisonItems = [
     ssGrade: 'SS 202 / 304',
     power: 'Electric fan (separate)',
     bestFor: 'Restaurants, hotels, QSR',
-  },
+  }
 ];
 
 export default function Blog() {
@@ -283,7 +283,7 @@ export default function Blog() {
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight font-display tracking-tight text-[#111827]">
               Commercial Kitchen Equipment in India:{' '}
               <span className="text-[#DE1D3A]">
-                2027 Comcedewdplete Buying Guide
+                2027 Complete Buying Guide
               </span>
             </h1>
 

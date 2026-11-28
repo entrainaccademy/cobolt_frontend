@@ -4,14 +4,14 @@ import { breadcrumbs, SITE, ORG_ID } from '../../lib/schema';
 import { SITE_URL } from '../../lib/siteConfig';
 
 export const metadata = {
-  title: 'Commercial Kitchen Equipment in India: 2026 Buying Guide | Cobolt Machineries',
+  title: 'Commercial Kitchen Equipment in India: 2027 Buying Guide | Cobolt Machineries',
   description:
     'Complete guide to commercial kitchen equipment in India — types, price comparison, FSSAI/BIS compliance, budgeting and setup steps. Get expert guidance today.',
   alternates: {
     canonical: `${SITE_URL}/blog`,
   },
   openGraph: {
-    title: 'Commercial Kitchen Equipment in India: 2026 Buying Guide | Cobolt',
+    title: 'Commercial Kitchen Equipment in India: 2027 Buying Guide | Cobolt',
     description:
       'Complete guide to commercial kitchen equipment in India — types, price comparison, FSSAI/BIS compliance, budgeting and setup steps. Get expert guidance today.',
     url: `${SITE_URL}/blog`,
@@ -28,7 +28,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Commercial Kitchen Equipment in India: 2026 Buying Guide | Cobolt',
+    title: 'Commercial Kitchen Equipment in India: 2027 Buying Guide | Cobolt',
     description:
       'Complete guide to commercial kitchen equipment in India — types, price comparison, FSSAI/BIS compliance, budgeting and setup steps.',
     images: ['/category/cooking.png'],
@@ -43,7 +43,7 @@ const blogArticleSchema = {
     '@type': 'WebPage',
     '@id': `${SITE_URL}/blog`,
   },
-  headline: 'Commercial Kitchen Equipment in India: 2026 Complete Buying Guide',
+  headline: 'Commercial Kitchen Equipment in India: 2027 Complete Buying Guide',
   description:
     'Complete guide to commercial kitchen equipment in India — types, price comparison, FSSAI/BIS compliance, budgeting and setup steps. Get expert guidance today.',
   image: [

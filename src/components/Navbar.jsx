@@ -554,14 +554,36 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Floating Call Button for Mobile Screens (Fixed Bottom-Left) */}
-      <a
-        href="tel:+919061782023"
-        className="fixed bottom-6 left-6 z-50 md:hidden w-14 h-14 bg-gradient-to-r from-[#DE1D3A] to-[#B7152D] text-white rounded-full shadow-2xl shadow-[#DE1D3A]/35 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center animate-pulse-glow"
-        aria-label="Call +91 9061782023"
-      >
-        <Phone className="w-6 h-6 fill-current" />
-      </a>
+      {/* Floating Action Buttons (Fixed Bottom-Right, Flex Column) */}
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3 items-center">
+        {/* Call Button */}
+        <a
+          href="tel:+919061782023"
+          className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-r from-[#DE1D3A] to-[#B7152D] text-white rounded-full shadow-2xl shadow-[#DE1D3A]/35 hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center animate-pulse-glow"
+          aria-label="Call +91 9061782023"
+          title="Call Us"
+        >
+          <Phone className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
+        </a>
+
+        {/* WhatsApp Button */}
+        <a
+          href="https://wa.me/919061782023"
+          target="_blank"
+          rel="noreferrer"
+          className="w-12 h-12 sm:w-14 sm:h-14 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full shadow-2xl shadow-[#25D366]/35 hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center"
+          aria-label="Chat on WhatsApp"
+          title="Chat on WhatsApp"
+        >
+          <svg
+            className="w-6 h-6 sm:w-7 sm:h-7 text-white fill-current"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M12.004 0C5.378 0 0 5.378 0 12.004c0 2.115.549 4.18 1.597 6.009L.057 24l6.163-1.619c1.77.962 3.766 1.468 5.78 1.468 6.626 0 12.004-5.378 12.004-12.004C24.004 5.378 18.626 0 12.004 0zm0 22.015c-1.804 0-3.578-.485-5.127-1.402l-.367-.218-3.805 1.002.998-3.662-.24-.383a9.96 9.96 0 01-1.528-5.348c0-5.518 4.49-10.008 10.008-10.008 5.518 0 10.008 4.49 10.008 10.008-.002 5.522-4.492 10.012-10.008 10.012zm5.496-7.502c-.302-.152-1.785-.881-2.062-.981-.277-.101-.48-.152-.68.152-.201.303-.781.982-.957 1.183-.176.201-.353.227-.655.076-1.205-.603-2.072-1.054-2.898-2.47-.197-.339.197-.315.565-1.05.06-.121.03-.227-.015-.328-.045-.101-.48-1.153-.658-1.58-.173-.418-.348-.362-.48-.369-.124-.007-.267-.008-.41-.008s-.376.054-.572.27c-.197.216-.75.733-.75 1.79s.767 2.08.874 2.222c.106.142 1.51 2.305 3.657 3.232.51.22.909.352 1.22.45.514.163.982.14 1.352.085.412-.061 1.785-.73 2.037-1.436.252-.705.252-1.312.176-1.437-.076-.126-.277-.202-.579-.354z" />
+          </svg>
+        </a>
+      </div>
     </div>
   );
 }

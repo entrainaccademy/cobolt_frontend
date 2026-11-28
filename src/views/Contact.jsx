@@ -148,9 +148,9 @@ export default function Contact() {
     {
       icon: Mail,
       title: "Email Our Engineers",
-      details: "infocobolt123@gmail.com",
+      details: "coboltmachineries@gmail.com",
       sub: "Send specifications for bidding",
-      action: "mailto:infocobolt123@gmail.com",
+      action: "mailto:coboltmachineries@gmail.com",
       actionText: "Email Us"
     },
     {

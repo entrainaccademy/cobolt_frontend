@@ -9,7 +9,7 @@ export const POLICY_CONFIG = {
     name: SITE_CONFIG.name || 'Cobolt Machineries',
     legalName: SITE_CONFIG.legalName || 'Cobolt Machineries Private Limited',
     website: SITE_URL || 'https://www.coboltmachineries.com',
-    email: SITE_CONFIG.email || 'infocobolt123@gmail.com',
+    email: SITE_CONFIG.email || 'coboltmachineries@gmail.com',
     phone: SITE_CONFIG.phone || '+91 9061782023',
     phoneDisplay: '+91 9061782023',
     address: 'Veemboor Industrial Zone, Manjeri, Malappuram, Kerala, India - 676122',

@@ -447,7 +447,7 @@ export default function Contact() {
                       <p className="text-xs font-bold text-[#111827] uppercase tracking-wider"> Address</p>
                       <p className="text-xs text-[#6B7280] leading-relaxed mt-0.5">
                         
-                        Entrain Academy, Veemboor<br />
+                       cobolt machineries , Veemboor<br />
                   Narukara, Ernad, Malappuram-<br />
                   676122, Kerala, India
                       </p>

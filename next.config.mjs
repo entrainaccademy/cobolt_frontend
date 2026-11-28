@@ -46,6 +46,11 @@ const nextConfig = {
         permanent: false,
       },
       {
+        source: '/blog',
+        destination: '/commercial-kitchen-equipment-complete-buying-guide-2027',
+        permanent: true,
+      },
+      {
         source: '/commercial kitchen equipment complete buying guide 2027',
         destination: '/commercial-kitchen-equipment-complete-buying-guide-2027',
         permanent: true,

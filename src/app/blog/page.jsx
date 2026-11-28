@@ -10,7 +10,7 @@ export const metadata = {
   description:
     'Complete guide to commercial kitchen equipment in India — types, price comparison, FSSAI/BIS compliance, budgeting and setup steps. Get expert guidance today.',
   alternates: {
-    canonical: `${SITE_URL}/blog`,
+    canonical: `${SITE_URL}/commercial-kitchen-equipment-complete-buying-guide-2027`,
   },
   openGraph: {
     title: 'Commercial Kitchen Equipment in India: 2027 Buying Guide | Cobolt',

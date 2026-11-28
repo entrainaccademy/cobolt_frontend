@@ -39,8 +39,6 @@ function AnimatedRoutes() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
-        <Route path="/blog" element={<Blog />} />
-        <Route path="/commercial-kitchen-equipment-complete-buying-guide-2027" element={<Blog />} />
         <Route path="/commercial kitchen equipment complete buying guide 2027" element={<Blog />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/careers" element={<Careers />} />

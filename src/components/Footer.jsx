@@ -14,7 +14,7 @@ export default function Footer() {
     // { name: 'Restaurant & Hotel Kitchen Equipment', path: '/restaurant-hotel-kitchen-equipment-india' },
     { name: 'About Us', path: '/about' },
     { name: 'Services', path: '/services' },
-    // { name: 'Blog', path: '/blog' },
+    // { name: 'Blog', path: '/commercial-kitchen-equipment-complete-buying-guide-2027' },
     { name: 'Careers', path: '/careers' },
     { name: 'Contact Us', path: '/contact' },
   ];

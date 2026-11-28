@@ -113,7 +113,7 @@ export default function Navbar() {
     { name: 'Products', path: '/#categories' },
     { name: 'About Us', path: '/about' },
     { name: 'Services', path: '/services' },
-    { name: 'Blog', path: '/blog' },
+    { name: 'Blog', path: '/commercial-kitchen-equipment-complete-buying-guide-2027' },
     { name: 'Careers', path: '/careers' },
   ];
 
@@ -214,6 +214,8 @@ export default function Navbar() {
                 const isActive =
                   link.name === 'Products'
                     ? pathname.startsWith('/products/category') || pathname.startsWith('/products/')
+                    : link.name === 'Blog'
+                    ? pathname === '/commercial-kitchen-equipment-complete-buying-guide-2027' || pathname === '/blog'
                     : pathname === link.path;
 
                 // Products link with category popup dropdown
@@ -385,6 +387,8 @@ export default function Navbar() {
             const isActive =
               link.name === 'Products'
                 ? pathname.startsWith('/products/category') || pathname.startsWith('/products/')
+                : link.name === 'Blog'
+                ? pathname === '/commercial-kitchen-equipment-complete-buying-guide-2027' || pathname === '/blog'
                 : pathname === link.path;
 
             // Mobile Products with Collapsible Categories

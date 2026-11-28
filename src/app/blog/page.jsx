@@ -4,7 +4,9 @@ import { breadcrumbs, SITE, ORG_ID } from '../../lib/schema';
 import { SITE_URL } from '../../lib/siteConfig';
 
 export const metadata = {
-  title: 'Commercial Kitchen Equipment in India: 2027 Buying Guide | Cobolt Machineries',
+  title: {
+    absolute: 'Commercial Kitchen Equipment in India: 2027 Buying Guide | Cobolt Machineries',
+  },
   description:
     'Complete guide to commercial kitchen equipment in India — types, price comparison, FSSAI/BIS compliance, budgeting and setup steps. Get expert guidance today.',
   alternates: {

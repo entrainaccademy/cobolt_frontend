@@ -295,7 +295,7 @@ export default function Blog() {
               </div>
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-slate-400" />
-                <span>Updated for 2026</span>
+                <span>Updated for 2027</span>
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-slate-400" />
@@ -1053,7 +1053,7 @@ export default function Blog() {
 
                 <div className="space-y-3">
                   <h3 className="text-lg font-bold text-slate-900">
-                    Commercial Kitchen Equipment Price and Specification Comparison (India, 2026)
+                    Commercial Kitchen Equipment Price and Specification Comparison (India, 2027)
                   </h3>
 
                   {/* Table 2: 13 Items Comparison */}

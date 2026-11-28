@@ -45,6 +45,16 @@ const nextConfig = {
         destination: '/#categories',
         permanent: false,
       },
+      {
+        source: '/commercial kitchen equipment complete buying guide 2027',
+        destination: '/commercial-kitchen-equipment-complete-buying-guide-2027',
+        permanent: true,
+      },
+      {
+        source: '/commercial%20kitchen%20equipment%20complete%20buying%20guide%202027',
+        destination: '/commercial-kitchen-equipment-complete-buying-guide-2027',
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

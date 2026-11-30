@@ -167,13 +167,13 @@ export default function Navbar() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
             <a
               href="tel:+919061782023"
-              className="flex items-center gap-2 hover:text-accent transition-colors text-slate-600 font-sans"
+              className="flex items-center gap-2 text-sm font-sora font-semibold tracking-wider text-slate-800 hover:text-[#DE1D3A] transition-colors duration-200"
             >
               <Phone className="w-3.5 h-3.5 text-[#DE1D3A]" />
-              <span className="text-xs font-semibold text-slate-700">+91 9061782023</span>
+              <span>+91 9061782023</span>
             </a>
           </div>
         </div> 

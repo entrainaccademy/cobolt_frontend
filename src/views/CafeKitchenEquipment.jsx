@@ -21,16 +21,16 @@ const categories = [
   {
     title: 'Coffee & Beverage Equipment',
     text: 'Commercial blenders, ice and snow-ice machines and soft-serve machines for cafe beverage counters.',
-    img: 'cafe-coffee-beverage-equipment.webp',
-    alt: 'Commercial blender, snow ice machine and soft serve machine for cafe beverage counters',
+    img: '/budan-maestro-9849076.avif',
+    alt: 'Barista locking a portafilter into a commercial espresso machine group head',
     href: '/products/category/food-preparation-machines',
     cta: 'Shop Beverage Equipment',
   },
   {
     title: 'Cooking & Refrigeration',
     text: 'Cooking ranges with ovens, deck ovens, visi coolers and refrigeration for cafe kitchens.',
-    img: 'cafe-cooking-refrigeration-equipment.webp',
-    alt: 'Commercial cooking range, deck oven and visi cooler display refrigerators for a cafe kitchen',
+    img: '/images.jpg',
+    alt: 'Glass-door commercial display refrigerators with chilled beverages and food',
     href: '/products/category/cooking-equipments',
     cta: 'Shop Cooking Equipment',
     extra: { href: '/products/category/refrigeration-items', label: 'Shop Refrigeration' },
@@ -121,7 +121,7 @@ export default function CafeKitchenEquipment() {
           {categories.map((c) => (
             <div key={c.title} className="group bg-white border border-bg-border rounded p-5 flex flex-col hover:border-slate-300 transition-colors duration-200">
               <Link href={c.href} className="block overflow-hidden rounded mb-4">
-                <Image src={`${IMG}/${c.img}`} alt={c.alt} width={800} height={600} loading="lazy" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px" className="w-full h-auto aspect-[4/3] object-cover" />
+                <Image src={c.img.startsWith('/') ? c.img : `${IMG}/${c.img}`} alt={c.alt} width={800} height={600} loading="lazy" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px" className={`w-full h-auto aspect-[4/3] object-cover`} />
               </Link>
               <h3 className="font-display font-bold text-lg text-text-dark mb-2">{c.title}</h3>
               <p className="text-sm text-text-light mb-4">{c.text}</p>
@@ -232,12 +232,12 @@ export default function CafeKitchenEquipment() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-primary text-white text-center py-12 sm:py-14">
+      <section className="bg-text-dark text-white text-center py-12 sm:py-14">
         <div className="max-w-[800px] mx-auto px-4 sm:px-8">
           <h2 className="font-display font-bold text-xl sm:text-2xl text-white mb-3.5">Ready to Equip Your Cafe?</h2>
-          <p className="text-red-50 mb-7">Shop equipment by category, or get a free consultation for a complete kitchen fit-out — delivered anywhere in India.</p>
+          <p className="text-slate-300 mb-7">Shop equipment by category, or get a free consultation for a complete kitchen fit-out — delivered anywhere in India.</p>
           <div className="flex flex-wrap justify-center gap-3.5">
-            <Link href="/products" className={`${btn} bg-white text-primary hover:bg-red-50 font-semibold`}>Shop Cafe Equipment</Link>
+            <Link href="/products" className={`${btn} bg-primary text-white hover:bg-primary-hover font-semibold`}>Shop Cafe Equipment</Link>
             <a href={WA_QUOTE} target="_blank" rel="noopener noreferrer" className={`${btn} border border-white text-white hover:bg-white hover:text-primary`}>Talk to an Expert</a>
           </div>
         </div>

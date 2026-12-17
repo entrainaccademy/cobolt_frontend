@@ -216,9 +216,14 @@ export default function CafeKitchenEquipment() {
       <section id="faq" className="max-w-[800px] mx-auto px-4 sm:px-8 pb-14 scroll-mt-24">
         <h2 className="font-display font-bold text-xl sm:text-2xl text-text-dark text-center mb-9">Frequently Asked Questions</h2>
         {CAFE_FAQS.map(({ q, a }) => (
-          <div key={q} className="py-5 border-b border-bg-border last:border-b-0">
-            <h3 className="font-display font-bold text-base text-text-dark mb-2">{q}</h3>
-            <p className="text-sm text-text-light">{a}</p>
+          <div key={q} tabIndex={0} className="group py-4 border-b border-bg-border last:border-b-0 cursor-pointer outline-none focus-visible:bg-bg-section">
+            <h3 className="flex items-start justify-between gap-4 font-display font-bold text-base text-text-dark group-hover:text-primary group-focus-within:text-primary transition-colors duration-200">
+              <span>{q}</span>
+              <span aria-hidden="true" className="text-xl leading-none text-text-light transition-transform duration-200 group-hover:rotate-45 group-focus-within:rotate-45">+</span>
+            </h3>
+            <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] group-focus-within:grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-out">
+              <p className="overflow-hidden text-sm text-text-light pr-8 mt-0 group-hover:mt-2 group-focus-within:mt-2">{a}</p>
+            </div>
           </div>
         ))}
         <p className="text-sm text-text-light mt-4">

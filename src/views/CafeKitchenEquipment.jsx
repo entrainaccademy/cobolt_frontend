@@ -81,10 +81,10 @@ export default function CafeKitchenEquipment() {
         <div className="flex-[1_1_460px] min-w-0">
           <p className="text-xs font-bold tracking-wider uppercase text-primary mb-3">Pan-India delivery &amp; installation support</p>
           <h1 className="font-display font-bold text-xl sm:text-2xl lg:text-4xl leading-tight text-text-dark mb-4">
-            Cafe Kitchen Equipment, Delivered Anywhere in India
+            Cafe Kitchen Equipment, Delivered & Installed Anywhere in India
           </h1>
           <p className="text-base text-text-light max-w-[520px] mb-6">
-            Commercial equipment for cafes and coffee shops: cooking, refrigeration, beverage counters and complete kitchen setups, manufactured and supplied by Cobolt Machineries from Manjeri, Kerala.
+            Commercial cafe equipment for coffee shops and cafes: cooking, refrigeration, beverage counters and complete kitchen setups, from a manufacturer and supplier based in Manjeri, Kerala.
           </p>
           <div className="flex flex-wrap gap-3.5 mb-6">
             <Link href="#categories" className={btnPrimary}>Shop Cafe Equipment</Link>
@@ -142,7 +142,7 @@ export default function CafeKitchenEquipment() {
           </div>
           <div className="flex-[1_1_460px] min-w-0">
             <span className={tag}>Why Buy From Us</span>
-            <h2 className="font-display font-bold text-xl sm:text-2xl text-text-dark mb-6">Built for Cafe Owners Across India</h2>
+            <h2 className="font-display font-bold text-xl sm:text-2xl text-text-dark mb-6">Cafe Kitchen Equipment Manufacturer and Supplier for India</h2>
             {points.map(([t, d]) => (
               <div key={t} className="flex gap-3 mb-4">
                 <Check className="w-4 h-4 text-primary shrink-0 mt-1" aria-hidden="true" />
@@ -222,7 +222,7 @@ export default function CafeKitchenEquipment() {
           </div>
         ))}
         <p className="text-sm text-text-light mt-4">
-          See our <Link href="/warranty-policy" className="text-primary underline">Warranty Policy</Link>, <Link href="/shipping-policy" className="text-primary underline">Shipping Policy</Link> and <Link href="/return-refund-policy" className="text-primary underline">Return and Refund Policy</Link>, or explore our <Link href="/services" className="text-primary underline">kitchen engineering services</Link>.
+          Browse all <Link href="/products" className="text-primary underline">commercial kitchen equipment</Link>, read about our <Link href="/services/consulting" className="text-primary underline">kitchen planning and design</Link> service, or <Link href="/contact" className="text-primary underline">contact us</Link> with your requirements. Related policies: <Link href="/warranty-policy" className="text-primary underline">warranty</Link>, <Link href="/shipping-policy" className="text-primary underline">shipping</Link> and <Link href="/return-refund-policy" className="text-primary underline">returns and refunds</Link>.
         </p>
       </section>
 

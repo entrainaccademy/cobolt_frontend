@@ -125,7 +125,7 @@ export default function Navbar() {
           <div className="flex items-center gap-6">
             <Link href="/contact?loc=veepoor" className="flex items-center gap-2 hover:text-accent transition-colors text-slate-600 font-sans">
               <MapPin className="w-3.5 h-3.2 text-[#DE1D3A]" />
-              <span className="text-xs font-semibold text-slate-700">Veembur, Manjeri, Kerala</span>
+              <span className="text-xs font-semibold text-slate-700"> Veemboor, Manjeri, Kerala</span>
             </Link>
             <a
               href="mailto:coboltmachineries@gmail.com?subject=Enquiry&body=Hello COBOLT Machineries,"

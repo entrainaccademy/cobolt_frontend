@@ -1072,10 +1072,6 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-r from-[#DE1D3A]/5 to-transparent pointer-events-none" />
 
             <div className="relative z-10 space-y-6 max-w-3xl mx-auto">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#DE1D3A]/10 border border-[#DE1D3A]/20 text-[#DE1D3A] text-xs font-bold uppercase tracking-widest rounded-full">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#DE1D3A] animate-pulse" />
-                Operational Support
-              </span>
               <h2 className="text-4xl sm:text-5xl font-extrabold text-white font-display tracking-tight leading-tight">
                 Ready to Optimize Your Production Output?
               </h2>
